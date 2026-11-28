@@ -3,7 +3,8 @@ titulo: "Festas Infantis no Japão: Como Fazer uma Comemoração Encantadora e C
 descricao: "Dicas de etiquetas personalizadas, topos de bolo temáticos e lembrancinhas compactas para comemorações escolares no Hoikuen e Shougakkou."
 data: 2026-11-19
 categoria: "festas-infantis"
-imagem: "/images/festas-infantis-japao.jpg"
+imagem: "/images/blog/festa-infantil-chapeus-velas-mesa.jpg"
+imagemCredito: "Foto: Brooke Lark / StockSnap (CC0)"
 corFundoPastel: "bg-[#FCF0E3]"
 autor: "Equipe Mania da Arte"
 tags: ["festas infantis","hoikuen","shougakkou","aniversário no japão"]
@@ -12,8 +13,6 @@ draft: false
 ---
 
 Dicas de etiquetas personalizadas, topos de bolo temáticos e lembrancinhas compactas para comemorações escolares no Hoikuen e Shougakkou.
-
-![Decoração de festa infantil compacta e lembrancinhas artesanais no Japão](/images/festas-infantis-japao.jpg)
 
 ---
 

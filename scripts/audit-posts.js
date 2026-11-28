@@ -1,17 +1,18 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 
 /**
  * 🔍 AGENTE DE AUDITORIA E AUTO-CORREÇÃO DE POSTS — MANIA DA ARTE
- * 
+ *
  * Executa todas as checagens do protocolo de 'Instruções_Maniadaarte.md':
  *  1. Auditoria de Tom de Voz & Anti-Clichês Robóticos
  *  2. Auditoria de Autor (deve ser "Equipe Mania da Arte")
  *  3. Auditoria de Categorias Oficiais
  *  4. Auditoria de SEO, Subtítulos (H2/H3) e Parágrafos Curtos
  *  5. Auditoria de Conclusão (Convite afetuoso + Clube 15% + WhatsApp Japão)
- * 
- * Se encontrar qualquer falha, CORRIGE O ARQUIVO AUTOMATICAMENTE!
+ *  6. Remoção automática de imagem inline duplicada da capa
+ *  7. Bloqueio de imagens legadas de IA e detecção de fotos repetidas (por caminho e SHA-256)
  */
 
 const categoriasValidas = [
@@ -24,7 +25,18 @@ const categoriasValidas = [
   'corporativo'
 ];
 
-// Substituições afetuosas para clichês de IA proibidos
+const imagensLegadasBloqueadas = new Set([
+  '/images/caderno-agenda-japao.jpg',
+  '/images/cartao-visita-meishi-japao.jpg',
+  '/images/festas-infantis-japao.jpg',
+  '/images/lembrancinha-maternidade-japao.jpg',
+  '/images/topo-bolo-3d-japao.jpg',
+  '/images/caderno-mania.png',
+  '/images/cartao-visita-mania.png',
+  '/images/lembrancinha-mania.png',
+  '/images/topo-bolo-mania.png'
+]);
+
 const dicionarioCliches = [
   { regex: /em resumo,?/gi, substituicao: 'Para guardar no coração,' },
   { regex: /em suma,?/gi, substituicao: 'Com todo esse carinho,' },
@@ -49,17 +61,20 @@ Lembre-se de que os membros do nosso **Clube Mania da Arte** garantem **15% de d
 Fale conosco diretamente pelo WhatsApp no Japão: **[+81 70-2297-3498](https://wa.me/817022973498)** e receba a prévia digital da sua arte com todo o carinho.
 `;
 
+function escaparRegex(texto) {
+  return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function auditarEcorrigirPost(caminhoArquivo) {
   const nomeArquivo = path.basename(caminhoArquivo);
-  let conteudo = fs.readFileSync(caminhoArquivo, 'utf-8');
+  const conteudo = fs.readFileSync(caminhoArquivo, 'utf-8');
   let alterado = false;
   const correcoes = [];
 
   // 1. Separar Frontmatter do Corpo
   const matchFrontmatter = conteudo.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!matchFrontmatter) {
-    console.error(`❌ [ERRO]: O arquivo ${nomeArquivo} não possui frontmatter válido.`);
-    return;
+    return { nomeArquivo, erro: `O arquivo ${nomeArquivo} não possui frontmatter válido.` };
   }
 
   let frontmatterStr = matchFrontmatter[1];
@@ -109,19 +124,31 @@ function auditarEcorrigirPost(caminhoArquivo) {
     }
   }
 
-  // 6. Auditoria de Conclusão / CTA
+  // 6. Remoção de imagem inline duplicada da capa no corpo Markdown
+  const imagemMatch = frontmatterStr.match(/imagem:\s*["']([^"']+)["']/i);
+  const imagemCapa = imagemMatch ? imagemMatch[1].trim() : '';
+
+  if (imagemCapa) {
+    const inlineCoverRegex = new RegExp(`(\\r?\\n)*!\\[[^\\]]*\\]\\(${escaparRegex(imagemCapa)}\\)(\\r?\\n)*`, 'g');
+    if (inlineCoverRegex.test(corpo)) {
+      corpo = corpo.replace(inlineCoverRegex, '\n\n').replace(/\n{3,}/g, '\n\n');
+      correcoes.push(`Removida imagem inline duplicada da capa (${imagemCapa})`);
+      alterado = true;
+    }
+  }
+
+  // 7. Auditoria de Conclusão / CTA
   const temChamadaZap = /817022973498|WhatsApp/i.test(corpo);
   const temChamadaClube = /Clube Mania da Arte|15% de desconto/i.test(corpo);
 
   if (!temChamadaZap || !temChamadaClube) {
-    // Remove conclusões incompletas antigas e adiciona a oficial completa
     corpo = corpo.replace(/##\s*(Vamos criar|Economize 15%|Dica Exclusiva)[\s\S]*$/, '').trim();
     corpo += '\n\n' + conclusaoObrigatoria;
     correcoes.push('Adicionada chamada final oficial com WhatsApp + Clube Mania da Arte');
     alterado = true;
   }
 
-  // 7. Salvar se houver correções
+  // 8. Salvar se houver correções
   if (alterado) {
     const novoConteudo = `---\n${frontmatterStr.trim()}\n---\n\n${corpo.trim()}\n`;
     fs.writeFileSync(caminhoArquivo, novoConteudo, 'utf-8');
@@ -130,19 +157,90 @@ function auditarEcorrigirPost(caminhoArquivo) {
   } else {
     console.log(`✅ [APROVADO 100%]: ${nomeArquivo} (Em conformidade total com o protocolo)`);
   }
+
+  return { nomeArquivo, imagem: imagemCapa };
 }
 
-// Execução em todos os arquivos da pasta src/content/blog
+function validarImagensGlobais(resultados) {
+  const erros = [];
+  const publicDir = path.resolve('./public');
+  const porCaminho = new Map();
+  const porHash = new Map();
+
+  for (const res of resultados) {
+    if (res.erro) {
+      erros.push(res.erro);
+      continue;
+    }
+
+    const img = res.imagem;
+    if (!img) {
+      erros.push(`${res.nomeArquivo}: campo "imagem" ausente no frontmatter.`);
+      continue;
+    }
+
+    if (imagensLegadasBloqueadas.has(img)) {
+      erros.push(`${res.nomeArquivo}: imagem legada de IA bloqueada (${img}).`);
+      continue;
+    }
+
+    if (!img.startsWith('/')) {
+      erros.push(`${res.nomeArquivo}: imagem deve apontar para arquivo local em /images/blog/ (${img}).`);
+      continue;
+    }
+
+    const absPath = path.join(publicDir, img.replace(/^\//, ''));
+    if (!fs.existsSync(absPath)) {
+      erros.push(`${res.nomeArquivo}: arquivo de imagem não encontrado em public${img}.`);
+      continue;
+    }
+
+    const stat = fs.statSync(absPath);
+    if (stat.size < 10240) {
+      erros.push(`${res.nomeArquivo}: imagem muito pequena ou inválida (${stat.size} bytes) em ${img}.`);
+      continue;
+    }
+
+    if (porCaminho.has(img)) {
+      erros.push(`Imagem duplicada pelo caminho "${img}" entre "${porCaminho.get(img)}" e "${res.nomeArquivo}".`);
+    } else {
+      porCaminho.set(img, res.nomeArquivo);
+    }
+
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(absPath)).digest('hex');
+    if (porHash.has(hash)) {
+      erros.push(`Imagem duplicada por conteúdo (SHA-256 idêntico) entre "${porHash.get(hash)}" e "${res.nomeArquivo}" (${img}).`);
+    } else {
+      porHash.set(hash, res.nomeArquivo);
+    }
+  }
+
+  return erros;
+}
+
 const pastaBlog = path.resolve('./src/content/blog');
 if (!fs.existsSync(pastaBlog)) {
   console.log('Pasta de blog não encontrada.');
   process.exit(0);
 }
 
-const arquivos = fs.readdirSync(pastaBlog).filter((f) => f.endsWith('.md'));
+const arquivos = fs.readdirSync(pastaBlog).filter((f) => f.endsWith('.md')).sort();
 
 console.log(`\n📋 Iniciando auditoria em ${arquivos.length} artigos do blog...\n`);
+const resultados = [];
 for (const arq of arquivos) {
-  auditarEcorrigirPost(path.join(pastaBlog, arq));
+  resultados.push(auditarEcorrigirPost(path.join(pastaBlog, arq)));
 }
-console.log(`\n✨ Auditoria finalizada com sucesso!\n`);
+
+const errosImagens = validarImagensGlobais(resultados);
+if (errosImagens.length > 0) {
+  console.error(`\n❌ [FALHA NA AUDITORIA DE IMAGENS]:`);
+  for (const err of errosImagens) {
+    console.error(`   • ${err}`);
+  }
+  console.error('');
+  process.exit(1);
+}
+
+console.log(`\n🖼️ Auditoria de imagens aprovada: ${resultados.length} artigos com fotos locais reais e 100% únicas.`);
+console.log(`✨ Auditoria finalizada com sucesso!\n`);

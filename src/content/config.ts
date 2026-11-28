@@ -16,6 +16,7 @@ const blog = defineCollection({
       'corporativo',
     ]),
     imagem: z.string().default('/images/caderno-mania.png'),
+    imagemCredito: z.string().optional(),
     corFundoPastel: z.string().default('bg-[#F3E5E8]'),
     autor: z.string().default('Equipe Mania da Arte'),
     tags: z.array(z.string()).default([]),

@@ -87,6 +87,11 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
           />
         </div>
+        {post.data.imagemCredito && (
+          <p class="text-[11px] text-brand-softBrown/60 text-right -mt-4">
+            {post.data.imagemCredito}
+          </p>
+        )}
       </header>
 
       <!-- Conteúdo do Post em Markdown Estilizado -->

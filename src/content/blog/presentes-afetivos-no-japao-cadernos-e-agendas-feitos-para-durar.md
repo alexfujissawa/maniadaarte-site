@@ -3,7 +3,8 @@ titulo: "Presentes Afetivos no Japão: Cadernos e Agendas Feitos para Durar"
 descricao: "Surpreenda quem você ama no Japão com presentes personalizados com frases especiais, capa dura e laminação fosca premium."
 data: 2026-11-25
 categoria: "presentes-afetivos"
-imagem: "/images/caderno-agenda-japao.jpg"
+imagem: "/images/blog/caderno-floral-canetas-presente-afetivo.jpg"
+imagemCredito: "Foto: Kristin Hardwick / StockSnap (CC0)"
 corFundoPastel: "bg-[#F3E5E8]"
 autor: "Equipe Mania da Arte"
 tags: ["presentes afetivos","agendas","mimos no japão","amizade"]
@@ -12,8 +13,6 @@ draft: false
 ---
 
 Surpreenda quem você ama no Japão com presentes personalizados com frases especiais, capa dura e laminação fosca premium.
-
-![Presentes Afetivos no Japão: Cadernos e Agendas Feitos para Durar](/images/caderno-agenda-japao.jpg)
 
 ---
 

@@ -3,7 +3,8 @@ titulo: "Topos de Bolo em Camadas 3D: A Magia das Cores e Texturas no Japão"
 descricao: "Como valorizar qualquer comemoração no Japão com esculturas de papel personalizadas com nome, idade e papéis especiais importados."
 data: 2026-11-22
 categoria: "topos-de-bolo"
-imagem: "/images/topo-bolo-3d-japao.jpg"
+imagem: "/images/blog/bolo-decorado-flores-velas-aniversario.jpg"
+imagemCredito: "Foto: Hanna Pedroza hannapedroza / Wikimedia Commons (CC0)"
 corFundoPastel: "bg-[#FCF0E3]"
 autor: "Equipe Mania da Arte"
 tags: ["topos de bolo","papercraft","aniversário","confeitaria japão"]
@@ -12,8 +13,6 @@ draft: false
 ---
 
 Como valorizar qualquer comemoração no Japão com esculturas de papel personalizadas com nome, idade e papéis especiais importados.
-
-![Topos de Bolo em Camadas 3D: A Magia das Cores e Texturas no Japão](/images/topo-bolo-3d-japao.jpg)
 
 ---
 

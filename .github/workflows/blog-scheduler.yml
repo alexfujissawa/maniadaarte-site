@@ -26,6 +26,8 @@ jobs:
         run: npm ci
 
       - name: 🤖 Executar Agente de Conteúdo Mania da Arte
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/blog-agent.js --auto
 
       - name: 🔍 Auditar e Auto-Corrigir Artigos (Anti-Clichês & Protocolo)
@@ -35,7 +37,7 @@ jobs:
         run: |
           git config --global user.name "Equipe Mania da Arte"
           git config --global user.email "bot@maniadaarte.digital"
-          git add src/content/blog/ public/images/
+          git add src/content/blog/ public/images/ scripts/image-registry.json
           if git diff --staged --quiet; then
             echo "Nenhum novo post pendente."
           else
