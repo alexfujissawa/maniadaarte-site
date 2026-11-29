@@ -1,0 +1,490 @@
+---
+const whatsappNumber = "817084150288";
+---
+
+<div id="mania-chat-root" class="fixed bottom-5 right-5 z-[60] font-sans text-[#4A3E40]">
+  <!-- Janela do Assistente -->
+  <div
+    id="mania-chat-window"
+    role="dialog"
+    aria-label="Assistente de Atendimento Mania da Arte"
+    aria-hidden="true"
+    class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[390px] max-h-[80vh] flex-col rounded-2xl bg-[#FDFBF7] border border-[#E6DAD1] shadow-float overflow-hidden transition-all duration-200 origin-bottom-right"
+  >
+    <!-- Cabeçalho -->
+    <div class="bg-[#4A3E40] text-[#FDFBF7] px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="/images/logo-mania.png"
+          alt="Mania da Arte"
+          class="w-9 h-9 rounded-full object-cover border border-[#FDFBF7]/25 shrink-0 bg-[#FDFBF7]"
+        />
+        <div class="min-w-0">
+          <h3 class="font-serif text-base font-bold leading-tight truncate">
+            Mania da Arte
+          </h3>
+          <p class="text-[11px] text-[#FDFBF7]/80 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
+            <span>Consultora de Ateliê • Japão</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          id="mania-chat-reset"
+          type="button"
+          title="Recomeçar atendimento"
+          aria-label="Recomeçar atendimento"
+          class="p-1.5 rounded-lg text-[#FDFBF7]/80 hover:text-[#FDFBF7] hover:bg-white/10 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+        <button
+          id="mania-chat-close"
+          type="button"
+          title="Fechar chat"
+          aria-label="Fechar chat"
+          class="p-1.5 rounded-lg text-[#FDFBF7]/80 hover:text-[#FDFBF7] hover:bg-white/10 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso Discreta -->
+    <div class="h-1 w-full bg-[#F4ECE6]">
+      <div id="mania-chat-progress" class="h-full bg-[#C87D6B] transition-all duration-300" style="width: 14%;"></div>
+    </div>
+
+    <!-- Área de Mensagens -->
+    <div
+      id="mania-chat-messages"
+      class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#FDFBF7] min-h-[280px] max-h-[52vh] scroll-smooth"
+    >
+      <!-- Mensagens inseridas via script -->
+    </div>
+
+    <!-- Área de Opções Rápidas (Botões) -->
+    <div id="mania-chat-options" class="hidden px-4 pb-3 pt-1 flex-col gap-2 bg-[#FDFBF7] border-t border-[#E6DAD1]/60">
+      <!-- Botões inseridos via script -->
+    </div>
+
+    <!-- Área de Input de Texto -->
+    <form id="mania-chat-form" class="p-3 bg-[#F7F4EE] border-t border-[#E6DAD1] flex items-center gap-2">
+      <input
+        id="mania-chat-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Digite sua resposta..."
+        class="flex-1 px-3.5 py-2.5 text-sm rounded-xl bg-[#FDFBF7] border border-[#E6DAD1] text-[#4A3E40] placeholder:text-[#6B5E60]/60 focus:outline-none focus:border-[#4A3E40] transition-colors"
+      />
+      <button
+        id="mania-chat-send"
+        type="submit"
+        aria-label="Enviar mensagem"
+        class="p-2.5 rounded-xl bg-[#4A3E40] text-[#FDFBF7] hover:bg-[#362D2E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Botão Flutuante (Launcher) -->
+  <button
+    id="mania-chat-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mania-chat-window"
+    aria-label="Abrir assistente de orçamento Mania da Arte"
+    class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#4A3E40] text-[#FDFBF7] shadow-float hover:bg-[#362D2E] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 border border-white/10"
+  >
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4ADE80]"></span>
+    </span>
+    <span class="text-sm font-medium tracking-wide">Orçamento Rápido</span>
+    <svg id="mania-chat-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </svg>
+    <svg id="mania-chat-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+</div>
+
+<script is:inline define:vars={{ whatsappNumber }}>
+  (() => {
+    const root = document.getElementById("mania-chat-root");
+    if (!root) return;
+
+    const chatWindow = document.getElementById("mania-chat-window");
+    const toggleBtn = document.getElementById("mania-chat-toggle");
+    const closeBtn = document.getElementById("mania-chat-close");
+    const resetBtn = document.getElementById("mania-chat-reset");
+    const messagesEl = document.getElementById("mania-chat-messages");
+    const optionsEl = document.getElementById("mania-chat-options");
+    const formEl = document.getElementById("mania-chat-form");
+    const inputEl = document.getElementById("mania-chat-input");
+    const progressEl = document.getElementById("mania-chat-progress");
+    const iconOpen = document.getElementById("mania-chat-icon-open");
+    const iconClose = document.getElementById("mania-chat-icon-close");
+
+    const CATEGORY_OPTIONS = [
+      {
+        label: "📓 Encadernação & Presentes (cadernos, agendas, kits)",
+        value: "Encadernação & Presentes",
+        scopePrompt:
+          "Ótima escolha! Você já tem preferência de <strong>tamanho</strong> (ex.: A5, A6 ou colegial) e <strong>tipo de miolo</strong> (pautado, pontilhado, planner ou agenda)? Se for para presente, me conta também!",
+        placeholder: "Ex.: Agenda A5 datada para presente...",
+      },
+      {
+        label: "🎉 Papelaria para Festas (topos, lembrancinhas, kits)",
+        value: "Papelaria para Festas",
+        scopePrompt:
+          "Que legal! Quais itens você pretende incluir (ex.: topo de bolo, caixinhas, tags) e qual a <strong>quantidade aproximada</strong> de peças ou convidados?",
+        placeholder: "Ex.: 1 topo de bolo + 25 caixinhas...",
+      },
+      {
+        label: "💼 Papelaria Corporativa (cartões, tags, adesivos)",
+        value: "Papelaria Corporativa",
+        scopePrompt:
+          "Excelente! Quais materiais a sua marca precisa agora e qual a <strong>quantidade estimada</strong> por item (ex.: 50, 100, 300 unidades)? Você já possui o logotipo em alta resolução?",
+        placeholder: "Ex.: 100 cartões + 100 adesivos, tenho logo...",
+      },
+      {
+        label: "✨ Vi um modelo pronto no site ou Instagram",
+        value: "Modelo do Site / Instagram",
+        scopePrompt:
+          "Maravilha! Pode me enviar o <strong>nome do produto</strong> ou link do modelo que chamou sua atenção — e me dizer se gostaria de alguma adaptação?",
+        placeholder: "Ex.: Topo de bolo Jardim Encantado, mudar nome...",
+      },
+    ];
+
+    let isOpen = false;
+    let step = 0;
+    let initialized = false;
+    let state = {
+      nome: "",
+      categoria: "",
+      categoriaObj: null,
+      escopo: "",
+      detalhes: "",
+      prazo: "",
+      cep_japao: "",
+    };
+
+    function scrollToBottom() {
+      if (messagesEl) {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+    }
+
+    function setProgress(currentStep) {
+      const pct = Math.min(100, Math.max(14, Math.round((currentStep / 7) * 100)));
+      if (progressEl) progressEl.style.width = `${pct}%`;
+    }
+
+    function addBubble(html, sender = "bot") {
+      const wrapper = document.createElement("div");
+      wrapper.className = sender === "user" ? "flex justify-end" : "flex justify-start";
+
+      const bubble = document.createElement("div");
+      if (sender === "user") {
+        bubble.className =
+          "max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-sm leading-relaxed bg-[#4A3E40] text-[#FDFBF7] shadow-sm";
+        bubble.textContent = html;
+      } else {
+        bubble.className =
+          "max-w-[88%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-sm leading-relaxed bg-[#F4ECE6] border border-[#E6DAD1] text-[#4A3E40]";
+        bubble.innerHTML = html;
+      }
+
+      wrapper.appendChild(bubble);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    function showTyping(callback) {
+      const typing = document.createElement("div");
+      typing.id = "mania-typing";
+      typing.className = "flex justify-start";
+      typing.innerHTML = `
+        <div class="rounded-2xl rounded-bl-sm px-3.5 py-2.5 bg-[#F4ECE6] border border-[#E6DAD1] flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#6B5E60] animate-bounce" style="animation-delay:0ms"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#6B5E60] animate-bounce" style="animation-delay:120ms"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#6B5E60] animate-bounce" style="animation-delay:240ms"></span>
+        </div>
+      `;
+      messagesEl.appendChild(typing);
+      scrollToBottom();
+
+      setTimeout(() => {
+        typing.remove();
+        callback();
+      }, 320);
+    }
+
+    function setInputMode(enabled, placeholder = "Digite sua resposta...") {
+      if (!formEl || !inputEl) return;
+      if (enabled) {
+        formEl.classList.remove("hidden");
+        formEl.classList.add("flex");
+        inputEl.placeholder = placeholder;
+        inputEl.disabled = false;
+        setTimeout(() => inputEl.focus(), 50);
+      } else {
+        formEl.classList.add("hidden");
+        formEl.classList.remove("flex");
+        inputEl.disabled = true;
+      }
+    }
+
+    function clearOptions() {
+      if (!optionsEl) return;
+      optionsEl.innerHTML = "";
+      optionsEl.classList.add("hidden");
+      optionsEl.classList.remove("flex");
+    }
+
+    function showCategoryOptions() {
+      clearOptions();
+      setInputMode(false);
+      optionsEl.classList.remove("hidden");
+      optionsEl.classList.add("flex");
+
+      CATEGORY_OPTIONS.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.label;
+        btn.className =
+          "w-full text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-[#FDFBF7] border border-[#E6DAD1] text-[#4A3E40] hover:bg-[#F4ECE6] hover:border-[#4A3E40]/40 transition-colors font-medium";
+        btn.addEventListener("click", () => handleCategorySelect(opt));
+        optionsEl.appendChild(btn);
+      });
+      scrollToBottom();
+    }
+
+    function buildWhatsAppUrl() {
+      const msg = [
+        "Olá, Mania da Arte! ✨ Fiz a solicitação pelo site:",
+        "",
+        `*Nome:* ${state.nome}`,
+        `*Categoria:* ${state.categoria}`,
+        `*Escopo:* ${state.escopo}`,
+        `*Detalhes:* ${state.detalhes}`,
+        `*Prazo desejado:* ${state.prazo}`,
+        `*Código Postal:* ${state.cep_japao}`,
+      ].join("\n");
+
+      return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function showFinalSummary() {
+      clearOptions();
+      setInputMode(false);
+      setProgress(7);
+
+      const waUrl = buildWhatsAppUrl();
+
+      const card = document.createElement("div");
+      card.className =
+        "rounded-2xl bg-[#F4ECE6] border border-[#E6DAD1] p-3.5 text-xs space-y-1.5 text-[#4A3E40]";
+      card.innerHTML = `
+        <p class="font-serif font-bold text-sm text-[#4A3E40] mb-1">Resumo do seu projeto</p>
+        <p><strong>Nome:</strong> ${escapeHtml(state.nome)}</p>
+        <p><strong>Categoria:</strong> ${escapeHtml(state.categoria)}</p>
+        <p><strong>Escopo:</strong> ${escapeHtml(state.escopo)}</p>
+        <p><strong>Detalhes:</strong> ${escapeHtml(state.detalhes)}</p>
+        <p><strong>Prazo desejado:</strong> ${escapeHtml(state.prazo)}</p>
+        <p><strong>Código Postal:</strong> ${escapeHtml(state.cep_japao)}</p>
+      `;
+      messagesEl.appendChild(card);
+
+      optionsEl.classList.remove("hidden");
+      optionsEl.classList.add("flex");
+
+      const waBtn = document.createElement("a");
+      waBtn.href = waUrl;
+      waBtn.target = "_blank";
+      waBtn.rel = "noopener noreferrer";
+      waBtn.className =
+        "w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2E7D5B] hover:bg-[#25664A] text-white text-sm font-semibold shadow-sm transition-colors";
+      waBtn.innerHTML = `
+        <span>Enviar resumo no WhatsApp</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      `;
+
+      const restartLink = document.createElement("button");
+      restartLink.type = "button";
+      restartLink.textContent = "Fazer outra solicitação";
+      restartLink.className =
+        "w-full text-center text-xs text-[#6B5E60] hover:text-[#4A3E40] py-1 transition-colors";
+      restartLink.addEventListener("click", startFlow);
+
+      optionsEl.appendChild(waBtn);
+      optionsEl.appendChild(restartLink);
+      scrollToBottom();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function startFlow() {
+      step = 1;
+      state = {
+        nome: "",
+        categoria: "",
+        categoriaObj: null,
+        escopo: "",
+        detalhes: "",
+        prazo: "",
+        cep_japao: "",
+      };
+      messagesEl.innerHTML = "";
+      clearOptions();
+      setProgress(1);
+      setInputMode(false);
+
+      addBubble("Olá! Bem-vindo(a) à <strong>Mania da Arte</strong> ✨");
+      showTyping(() => {
+        addBubble("Para prepararmos um orçamento sob medida para você, qual é o seu <strong>nome</strong>?");
+        setInputMode(true, "Seu nome...");
+      });
+    }
+
+    function handleCategorySelect(opt) {
+      state.categoria = opt.value;
+      state.categoriaObj = opt;
+      addBubble(opt.label, "user");
+      clearOptions();
+      step = 3;
+      setProgress(3);
+
+      showTyping(() => {
+        addBubble(opt.scopePrompt);
+        setInputMode(true, opt.placeholder);
+      });
+    }
+
+    function handleTextSubmit(value) {
+      const text = value.trim();
+      if (!text) return;
+
+      addBubble(text, "user");
+      inputEl.value = "";
+      setInputMode(false);
+
+      if (step === 1) {
+        state.nome = text;
+        step = 2;
+        setProgress(2);
+        showTyping(() => {
+          addBubble(
+            `Prazer, <strong>${escapeHtml(state.nome)}</strong>! Qual projeto você gostaria de personalizar com a gente hoje?`
+          );
+          showCategoryOptions();
+        });
+      } else if (step === 3) {
+        state.escopo = text;
+        step = 4;
+        setProgress(4);
+        showTyping(() => {
+          addBubble(
+            "Como você imagina o visual desse projeto? Pode me contar o <strong>tema, paleta de cores, nome ou frase</strong> que deseja incluir. <em>(Fotos de referência ou logotipo você poderá enviar direto no WhatsApp logo em seguida!)</em>"
+          );
+          setInputMode(true, "Ex.: Jardim encantado, tons pastel, Clara 1 ano...");
+        });
+      } else if (step === 4) {
+        state.detalhes = text;
+        step = 5;
+        setProgress(5);
+        showTyping(() => {
+          addBubble(
+            "Para qual <strong>data</strong> você precisa estar com o pedido em mãos? Assim já verificamos a disponibilidade na nossa agenda de produção."
+          );
+          setInputMode(true, "Ex.: 15/12 ou daqui a 3 semanas...");
+        });
+      } else if (step === 5) {
+        state.prazo = text;
+        step = 6;
+        setProgress(6);
+        showTyping(() => {
+          addBubble(
+            "Para já incluirmos o valor e o prazo de envio no Japão, qual o seu <strong>código postal (〒) e província/cidade</strong>? Caso prefira retirada local, é só avisar."
+          );
+          setInputMode(true, "Ex.: 〒 431-0431 - Kosai-shi, Shizuoka");
+        });
+      } else if (step === 6) {
+        state.cep_japao = text;
+        step = 7;
+        showTyping(() => {
+          addBubble(
+            `Tudo anotado, <strong>${escapeHtml(state.nome)}</strong>! ✨ Clique abaixo para enviar o resumo do seu projeto direto no nosso WhatsApp e receber sua proposta personalizada.`
+          );
+          showFinalSummary();
+        });
+      }
+    }
+
+    function toggleChat(forceState) {
+      isOpen = typeof forceState === "boolean" ? forceState : !isOpen;
+
+      if (isOpen) {
+        chatWindow.classList.remove("hidden");
+        chatWindow.classList.add("flex");
+        chatWindow.setAttribute("aria-hidden", "false");
+        toggleBtn.setAttribute("aria-expanded", "true");
+        iconOpen.classList.add("hidden");
+        iconClose.classList.remove("hidden");
+
+        if (!initialized) {
+          initialized = true;
+          startFlow();
+        } else if (formEl.classList.contains("flex")) {
+          setTimeout(() => inputEl.focus(), 50);
+        }
+      } else {
+        chatWindow.classList.add("hidden");
+        chatWindow.classList.remove("flex");
+        chatWindow.setAttribute("aria-hidden", "true");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        iconOpen.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      }
+    }
+
+    toggleBtn?.addEventListener("click", () => toggleChat());
+    closeBtn?.addEventListener("click", () => toggleChat(false));
+    resetBtn?.addEventListener("click", () => startFlow());
+
+    formEl?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleTextSubmit(inputEl.value);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) {
+        toggleChat(false);
+      }
+    });
+  })();
+</script>
