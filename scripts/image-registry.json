@@ -95,9 +95,7 @@
       "credit": "Foto: Hanna Pedroza hannapedroza / Wikimedia Commons (CC0)",
       "sha256": "fa1772f7cc65820f855405a15ba85f231503f7a613ef8006f8822bfe08f618e1",
       "postSlug": "topos-de-bolo-em-camadas-3d-a-magia-das-cores-e-texturas-no-japao"
-    }
-  ],
-  "pool": [
+    },
     {
       "file": "/images/blog/mesa-decorada-festa-flores-pasteis.jpg",
       "source": "stocksnap",
@@ -112,8 +110,11 @@
         "dicas-de-decoracao",
         "festas-infantis",
         "lembrancinhas"
-      ]
-    },
+      ],
+      "postSlug": "dicas-de-decoracao-como-montar-uma-mesa-de-aniversario-linda-em-casa-no-japao"
+    }
+  ],
+  "pool": [
     {
       "file": "/images/blog/papelaria-japonesa-prateleira-envelopes-hiroshima.jpg",
       "source": "wikimedia",
