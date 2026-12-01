@@ -6,6 +6,8 @@ import produtosData from "../data/produtos.json";
 const produtos = produtosData as Produto[];
 const whatsappNumber = "817084150288";
 const whatsappCustomMsg = encodeURIComponent("Olá! Gostaria de fazer um projeto personalizado do zero com a Mania da Arte.");
+const whatsappSazonalMsg = encodeURIComponent("Olá! Vi as coleções sazonais (Natal e Páscoa) no site e gostaria de saber os modelos disponíveis.");
+const instagramUrl = "https://www.instagram.com/mania.daarte/";
 ---
 
 <section id="catalogo" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +23,7 @@ const whatsappCustomMsg = encodeURIComponent("Olá! Gostaria de fazer um projeto
       Cada item é produzido artesanalmente no Japão com papéis especiais de alta gramatura e acabamentos premium.
     </p>
 
-    <!-- Filtros de Categoria Interativos -->
+    <!-- Filtros de Categoria Interativos (alinhados às seções do Instagram) -->
     <div class="flex flex-wrap items-center justify-center gap-2 pt-4" id="category-filters">
       <button
         type="button"
@@ -32,24 +34,31 @@ const whatsappCustomMsg = encodeURIComponent("Olá! Gostaria de fazer um projeto
       </button>
       <button
         type="button"
-        data-filter="rotina"
+        data-filter="cadernos"
         class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-paper-warm text-brand-brown hover:bg-brand-brown/10 border border-brand-brown/10"
       >
-        Rotina & Agendas
+        Cadernos & Agendas
+      </button>
+      <button
+        type="button"
+        data-filter="topos"
+        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-paper-warm text-brand-brown hover:bg-brand-brown/10 border border-brand-brown/10"
+      >
+        Topos de Bolo
       </button>
       <button
         type="button"
         data-filter="festas"
         class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-paper-warm text-brand-brown hover:bg-brand-brown/10 border border-brand-brown/10"
       >
-        Festas & Lembrancinhas
+        Kit Festa & Caixas
       </button>
       <button
         type="button"
         data-filter="corporativo"
         class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-paper-warm text-brand-brown hover:bg-brand-brown/10 border border-brand-brown/10"
       >
-        Corporativo & Negócios
+        Cartões, TAGs & Etiquetas
       </button>
     </div>
   </div>
@@ -59,6 +68,54 @@ const whatsappCustomMsg = encodeURIComponent("Olá! Gostaria de fazer um projeto
     {produtos.map((produto) => (
       <ProductCard produto={produto} />
     ))}
+  </div>
+
+  <!-- Seção Sazonal: Natal & Páscoa (Destaques do Instagram) -->
+  <div id="sazonais" class="mt-14 bg-white rounded-3xl p-6 sm:p-8 border border-brand-brown/10 shadow-paper grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+    <div class="md:col-span-4">
+      <div class="relative aspect-square rounded-2xl bg-paper-warm p-3 border border-brand-brown/10">
+        <span class="absolute top-5 left-5 bg-white/95 backdrop-blur-sm text-brand-brown text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full shadow-sm border border-brand-brown/10 z-10">
+          Natal & Páscoa
+        </span>
+        <div class="w-full h-full rounded-xl overflow-hidden shadow-sm ring-1 ring-brand-brown/10 bg-white">
+          <img
+            src="/images/produtos/sazonal-natal-bolinhas.jpg"
+            alt="Coleções Sazonais de Natal e Páscoa Mania da Arte"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="md:col-span-8 space-y-4 text-center md:text-left">
+      <span class="text-xs uppercase tracking-[0.2em] text-brand-terracotta font-semibold">
+        Edições Sazonais no Japão
+      </span>
+      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
+        Coleções Especiais de Natal & Páscoa
+      </h3>
+      <p class="text-sm sm:text-base text-brand-softBrown leading-relaxed">
+        Bolinhas de Natal personalizadas com foto da família e laços especiais, embalagens temáticas de Páscoa e mimos exclusivos para datas comemorativas. Membros do Clube garantem <strong class="text-brand-brown">15% OFF</strong> e prioridade na produção.
+      </p>
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+        <a
+          href={`https://wa.me/${whatsappNumber}?text=${whatsappSazonalMsg}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-brown text-paper-warm text-sm font-semibold hover:bg-brand-darkBrown transition-colors shadow-sm"
+        >
+          Ver Disponibilidade Sazonal
+        </a>
+        <a
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-brand-brown/20 text-brand-brown text-sm font-semibold hover:bg-paper-warm transition-colors"
+        >
+          Ver mais no @mania.daarte
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- Card de Encomenda Personalizada Especial -->

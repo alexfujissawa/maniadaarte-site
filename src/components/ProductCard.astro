@@ -3,6 +3,7 @@ export interface Produto {
   id: string;
   titulo: string;
   categoria: string;
+  subcategoria?: string;
   preco: string;
   avisoClube: string;
   imagem: string;
@@ -20,9 +21,10 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(p
 
 // Mapeamento legível de categoria
 const categoriaLabels: Record<string, string> = {
-  rotina: "Rotina & Agendas",
-  festas: "Festas & Mimos",
-  corporativo: "Corporativo & Negócios",
+  cadernos: "Cadernos & Agendas",
+  topos: "Topos de Bolo",
+  festas: "Kit Festa & Caixas",
+  corporativo: "Cartões, TAGs & Etiquetas",
 };
 ---
 
@@ -31,22 +33,24 @@ const categoriaLabels: Record<string, string> = {
   data-category={produto.categoria}
 >
   <div>
-    <!-- Caixa com Fundo Pastel e Imagem Flutuante (Estilo Papier) -->
+    <!-- Moldura Padronizada de Estúdio com Fundo Papel Quente -->
     <div
-      class={`relative w-full aspect-square rounded-2xl ${produto.corFundoPastel} overflow-hidden flex items-center justify-center transition-colors duration-300`}
+      class="relative w-full aspect-square rounded-2xl bg-paper-warm p-3 border border-brand-brown/10 overflow-hidden flex items-center justify-center transition-colors duration-300"
     >
       <!-- Selo de Categoria dentro do box -->
-      <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-brown text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full shadow-sm z-10">
-        {categoriaLabels[produto.categoria] || produto.categoria}
+      <span class="absolute top-5 left-5 bg-white/95 backdrop-blur-sm text-brand-brown text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full shadow-sm border border-brand-brown/10 z-10">
+        {produto.subcategoria || categoriaLabels[produto.categoria] || produto.categoria}
       </span>
 
-      <!-- Imagem Flutuante do Produto -->
-      <img
-        src={produto.imagem}
-        alt={produto.titulo}
-        loading="lazy"
-        class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-      />
+      <!-- Foto Real Padronizada -->
+      <div class="w-full h-full rounded-xl overflow-hidden shadow-sm ring-1 ring-brand-brown/10 bg-white">
+        <img
+          src={produto.imagem}
+          alt={produto.titulo}
+          loading="lazy"
+          class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+        />
+      </div>
     </div>
 
     <!-- Informações do Produto -->

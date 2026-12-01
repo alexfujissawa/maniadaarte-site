@@ -1,42 +1,134 @@
 [
   {
     "id": "cadernos-personalizados",
-    "titulo": "Cadernos e Agendas Afetivas",
-    "categoria": "rotina",
+    "titulo": "Cadernos Personalizados Sob Medida",
+    "categoria": "cadernos",
+    "subcategoria": "Cadernos",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/caderno-agenda-japao.jpg",
-    "corFundoPastel": "bg-[#F3E5E8]",
-    "whatsappMsg": "Olá! Quero encomendar um caderno personalizado e já sou membro do Clube Mania da Arte para ter os 15% de desconto!"
+    "imagem": "/images/produtos/caderno-personalizado-mania.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Quero encomendar um caderno personalizado e aproveitar os 15% de desconto do Clube Mania da Arte!"
   },
   {
-    "id": "topo-de-bolo-aniversario",
-    "titulo": "Topo de Bolo Personalizado",
+    "id": "caderno-versiculos-afetivos",
+    "titulo": "Caderno de Versículos & Afetivos",
+    "categoria": "cadernos",
+    "subcategoria": "Cadernos",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/caderno-versiculos-floral.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Vi o Caderno de Versículos no site e gostaria de fazer um pedido personalizado."
+  },
+  {
+    "id": "agendas-planners-anuais",
+    "titulo": "Agendas Anuais & Planners",
+    "categoria": "cadernos",
+    "subcategoria": "Agendas",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/agenda-anual-personalizada.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Gostaria de encomendar uma agenda personalizada (1dpp ou 2dpp) com a minha marca ou nome."
+  },
+  {
+    "id": "topo-bolo-mesversario-cha",
+    "titulo": "Topo de Bolo Mêsversário & Chá",
+    "categoria": "topos",
+    "subcategoria": "Topo de Bolo",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/topo-bolo-mesversario-cha.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Gostaria de fazer um orçamento de Topo de Bolo para mêsversário ou chá."
+  },
+  {
+    "id": "topo-bolo-3d-flores",
+    "titulo": "Topo de Bolo 3D com Flores",
+    "categoria": "topos",
+    "subcategoria": "Topo de Bolo",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/topo-bolo-3d-flores.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Quero encomendar um Topo de Bolo 3D com flores de papel personalizado."
+  },
+  {
+    "id": "topo-bolo-camadas-tematico",
+    "titulo": "Topo de Bolo em Camadas",
+    "categoria": "topos",
+    "subcategoria": "Topo de Bolo",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/topo-bolo-camadas-tematico.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Gostaria de um orçamento de Topo de Bolo em camadas temático."
+  },
+  {
+    "id": "kit-festa-completo",
+    "titulo": "Kit Festa (Display + Topo)",
     "categoria": "festas",
+    "subcategoria": "Kit Festa",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/topo-bolo-3d-japao.jpg",
-    "corFundoPastel": "bg-[#FCF0E3]",
-    "whatsappMsg": "Olá! Gostaria de fazer um orçamento de Topo de Bolo. Quero usar meus 15% de desconto de membro do Clube."
+    "imagem": "/images/produtos/kit-festa-display-topo.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Quero saber os valores e temas disponíveis para o Kit Festa completo (display de mesa + topo)."
   },
   {
-    "id": "cartao-de-visita-comercial",
-    "titulo": "Cartão de Visita & Identidade",
+    "id": "caixinhas-milk-lembrancinhas",
+    "titulo": "Caixinhas Milk & Lembrancinhas",
+    "categoria": "festas",
+    "subcategoria": "Caixas",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/caixinha-milk-lembrancinha.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Vi as caixinhas milk personalizadas no site e gostaria de fazer um orçamento para minha festa."
+  },
+  {
+    "id": "caixas-tematicas-laco",
+    "titulo": "Caixas Temáticas com Laço",
+    "categoria": "festas",
+    "subcategoria": "Caixas",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/caixa-milk-laco-cetim.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Gostaria de encomendar caixas personalizadas com laço de cetim para lembrancinha."
+  },
+  {
+    "id": "cartao-visita-qrcode",
+    "titulo": "Cartões de Visita & Fidelidade",
     "categoria": "corporativo",
+    "subcategoria": "Cartões",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/cartao-visita-meishi-japao.jpg",
-    "corFundoPastel": "bg-[#E2ECE9]",
-    "whatsappMsg": "Olá! Quero produzir meus cartões de visita e aproveitar o desconto de 15% para membros do Clube."
+    "imagem": "/images/produtos/cartao-visita-qrcode.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Quero produzir meus cartões de visita com QR Code ou cartão fidelidade para o meu negócio."
   },
   {
-    "id": "lembrancinhas-personalizadas",
-    "titulo": "Lembrancinhas e Mimos para Festas",
-    "categoria": "festas",
+    "id": "etiquetas-adesivas-negocios",
+    "titulo": "Etiquetas Adesivas Personalizadas",
+    "categoria": "corporativo",
+    "subcategoria": "Etiquetas",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/lembrancinha-maternidade-japao.jpg",
-    "corFundoPastel": "bg-[#F5EFF6]",
-    "whatsappMsg": "Olá! Vi as opções de lembrancinhas personalizadas no site e gostaria de saber os modelos disponíveis para o Clube."
+    "imagem": "/images/produtos/etiquetas-adesivas-negocios.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Gostaria de fazer um orçamento de etiquetas adesivas personalizadas para embalagens e produtos."
+  },
+  {
+    "id": "tags-papelaria-eventos",
+    "titulo": "TAGs & Papelaria para Eventos",
+    "categoria": "corporativo",
+    "subcategoria": "TAGs",
+    "preco": "Sob consulta",
+    "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
+    "imagem": "/images/produtos/tags-papelaria-eventos.jpg",
+    "corFundoPastel": "bg-[#F7F4EE]",
+    "whatsappMsg": "Olá! Vi as TAGs com ilhós e papelaria para eventos no site e gostaria de solicitar um orçamento."
   }
 ]
