@@ -33,13 +33,27 @@ const categoriaLabels: Record<string, string> = {
   data-category={produto.categoria}
 >
   <div>
-    <!-- Moldura Padronizada de Estúdio com Fundo Papel Quente -->
-    <div
-      class="relative w-full aspect-square rounded-2xl bg-paper-warm p-3 border border-brand-brown/10 overflow-hidden flex items-center justify-center transition-colors duration-300"
+    <!-- Moldura Padronizada de Estúdio com Clique para Ampliar -->
+    <button
+      type="button"
+      class="lightbox-trigger group/img relative w-full aspect-square rounded-2xl bg-paper-warm p-3 border border-brand-brown/10 overflow-hidden flex items-center justify-center transition-colors duration-300 cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-terracotta"
+      data-lightbox-src={produto.imagem}
+      data-lightbox-title={produto.titulo}
+      data-lightbox-category={produto.subcategoria || categoriaLabels[produto.categoria] || produto.categoria}
+      data-lightbox-whatsapp={whatsappUrl}
+      aria-label={`Ampliar foto de ${produto.titulo}`}
     >
       <!-- Selo de Categoria dentro do box -->
       <span class="absolute top-5 left-5 bg-white/95 backdrop-blur-sm text-brand-brown text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full shadow-sm border border-brand-brown/10 z-10">
         {produto.subcategoria || categoriaLabels[produto.categoria] || produto.categoria}
+      </span>
+
+      <!-- Indicador discreto de ampliação -->
+      <span class="absolute bottom-5 right-5 inline-flex items-center gap-1 bg-white/90 backdrop-blur-sm text-brand-brown text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm border border-brand-brown/10 opacity-90 group-hover/img:opacity-100 group-hover/img:bg-brand-brown group-hover/img:text-paper-warm transition-all z-10">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m-3-3h6" />
+        </svg>
+        <span>Ampliar</span>
       </span>
 
       <!-- Foto Real Padronizada -->
@@ -51,7 +65,7 @@ const categoriaLabels: Record<string, string> = {
           class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
         />
       </div>
-    </div>
+    </button>
 
     <!-- Informações do Produto -->
     <div class="mt-5 space-y-2">
@@ -72,7 +86,7 @@ const categoriaLabels: Record<string, string> = {
       <div class="pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-rose/70 border border-brand-rose/40 text-brand-brown text-xs font-medium w-full">
           <span class="text-brand-terracotta text-sm">✨</span>
-          <span class="truncate">{produto.avisoClube}</span>
+          <span class="truncate">{produto.avisoClube.replace(/^✨\s*/, '')}</span>
         </div>
       </div>
     </div>
