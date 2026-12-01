@@ -192,7 +192,7 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
               data-gallery-tab={catKey}
               class={`gallery-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
                 isActive
-                  ? "bg-brand-brown text-paper-warm shadow-sm"
+                  ? "bg-brand-brown text-paper-warm shadow-sm hover:bg-brand-darkBrown"
                   : "bg-paper-warm text-brand-brown hover:bg-brand-brown/10 border border-brand-brown/10"
               }`}
             >
@@ -397,11 +397,11 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
       const isSelected = key === targetKey;
       btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
       if (isSelected) {
-        btn.classList.remove('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
-        btn.classList.add('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
+        btn.classList.remove('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10', 'hover:bg-brand-brown/10');
+        btn.classList.add('bg-brand-brown', 'text-paper-warm', 'shadow-sm', 'hover:bg-brand-darkBrown');
       } else {
-        btn.classList.remove('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
-        btn.classList.add('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
+        btn.classList.remove('bg-brand-brown', 'text-paper-warm', 'shadow-sm', 'hover:bg-brand-darkBrown');
+        btn.classList.add('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10', 'hover:bg-brand-brown/10');
       }
     });
 
@@ -429,11 +429,11 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
       const filter = btn.getAttribute('data-filter');
 
       filterBtns.forEach((b) => {
-        b.classList.remove('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
-        b.classList.add('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
+        b.classList.remove('bg-brand-brown', 'text-paper-warm', 'shadow-sm', 'hover:bg-brand-darkBrown');
+        b.classList.add('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10', 'hover:bg-brand-brown/10');
       });
-      btn.classList.remove('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
-      btn.classList.add('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
+      btn.classList.remove('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10', 'hover:bg-brand-brown/10');
+      btn.classList.add('bg-brand-brown', 'text-paper-warm', 'shadow-sm', 'hover:bg-brand-darkBrown');
 
       productCards.forEach((card) => {
         const category = card.getAttribute('data-category');
