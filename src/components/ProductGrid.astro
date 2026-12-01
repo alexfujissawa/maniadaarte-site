@@ -2,11 +2,40 @@
 import ProductCard from "./ProductCard.astro";
 import type { Produto } from "./ProductCard.astro";
 import produtosData from "../data/produtos.json";
+import galeriaRaw from "../data/galeria.json";
+
+interface GaleriaFoto {
+  src: string;
+  alt: string;
+}
+
+interface GaleriaCategoria {
+  titulo: string;
+  aba: string;
+  whatsappMsg: string;
+  fotos: GaleriaFoto[];
+}
+
+type GaleriaMap = Record<string, GaleriaCategoria>;
 
 const produtos = produtosData as Produto[];
+const galeria = galeriaRaw as GaleriaMap;
+const galleryOrder = ["cadernos", "topos", "festas", "corporativo", "sazonais"] as const;
+const totalGalleryPhotos = galleryOrder.reduce(
+  (sum, key) => sum + (galeria[key]?.fotos.length ?? 0),
+  0
+);
+
 const whatsappNumber = "817084150288";
-const whatsappCustomMsg = encodeURIComponent("Olá! Gostaria de fazer um projeto personalizado do zero com a Mania da Arte.");
-const whatsappSazonalMsg = encodeURIComponent("Olá! Vi as coleções sazonais (Natal e Páscoa) no site e gostaria de saber os modelos disponíveis.");
+const whatsappCustomMsg = encodeURIComponent(
+  "Olá! Gostaria de fazer um projeto personalizado do zero com a Mania da Arte."
+);
+const whatsappSazonalMsg = encodeURIComponent(
+  galeria.sazonais?.whatsappMsg ||
+    "Olá! Vi as coleções sazonais no site e gostaria de saber os modelos disponíveis."
+);
+const sazonalCover = galeria.sazonais?.fotos[0]?.src || "";
+const sazonalCount = galeria.sazonais?.fotos.length || 0;
 const instagramUrl = "https://www.instagram.com/mania.daarte/";
 ---
 
@@ -20,7 +49,7 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
       Peças Afetivas Feitas à Mão
     </h2>
     <p class="text-base text-brand-softBrown leading-relaxed">
-      Cada item é produzido artesanalmente no Japão com papéis especiais de alta gramatura e acabamentos premium.
+      Cada item é produzido artesanalmente no Japão com papéis especiais de alta gramatura e acabamentos premium. Clique em qualquer foto para ver todos os modelos da categoria.
     </p>
 
     <!-- Filtros de Categoria Interativos (alinhados às seções do Instagram) -->
@@ -63,24 +92,28 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
     </div>
   </div>
 
-  <!-- Grid de Produtos -->
+  <!-- Grid de Produtos Vitrine -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8" id="products-container">
     {produtos.map((produto) => (
-      <ProductCard produto={produto} />
+      <ProductCard
+        produto={produto}
+        galleryCount={galeria[produto.categoria]?.fotos.length}
+      />
     ))}
   </div>
 
-  <!-- Seção Sazonal: Natal & Páscoa (Destaques do Instagram) -->
+  <!-- Seção Sazonal: Natal & Datas Especiais (Destaques do Instagram) -->
   <div id="sazonais" class="mt-14 bg-white rounded-3xl p-6 sm:p-8 border border-brand-brown/10 shadow-paper grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
     <div class="md:col-span-4">
       <button
         type="button"
         class="lightbox-trigger group/img relative w-full aspect-square rounded-2xl bg-paper-warm p-3 border border-brand-brown/10 overflow-hidden flex items-center justify-center cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-terracotta"
-        data-lightbox-src="/images/produtos/sazonal-natal-bolinhas.jpg"
-        data-lightbox-title="Coleções Especiais de Natal & Páscoa"
-        data-lightbox-category="Natal & Páscoa"
+        data-lightbox-gallery="sazonais"
+        data-lightbox-src={sazonalCover}
+        data-lightbox-title="Coleções Especiais de Natal & Datas"
+        data-lightbox-category="Sazonais & Datas"
         data-lightbox-whatsapp={`https://wa.me/${whatsappNumber}?text=${whatsappSazonalMsg}`}
-        aria-label="Ampliar foto de Coleções Especiais de Natal & Páscoa"
+        aria-label="Ver fotos de Coleções Especiais de Natal & Páscoa"
       >
         <span class="absolute top-5 left-5 bg-white/95 backdrop-blur-sm text-brand-brown text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full shadow-sm border border-brand-brown/10 z-10">
           Natal & Páscoa
@@ -89,12 +122,12 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m-3-3h6" />
           </svg>
-          <span>Ampliar</span>
+          <span>{sazonalCount ? `Ver ${sazonalCount} fotos` : 'Ampliar'}</span>
         </span>
         <div class="w-full h-full rounded-xl overflow-hidden shadow-sm ring-1 ring-brand-brown/10 bg-white">
           <img
-            src="/images/produtos/sazonal-natal-bolinhas.jpg"
-            alt="Coleções Sazonais de Natal e Páscoa Mania da Arte"
+            src={sazonalCover}
+            alt="Coleções Sazonais de Natal, Páscoa e Datas Especiais Mania da Arte"
             loading="lazy"
             class="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-500"
           />
@@ -106,10 +139,10 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
         Edições Sazonais no Japão
       </span>
       <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
-        Coleções Especiais de Natal & Páscoa
+        Coleções Especiais de Natal &amp; Páscoa
       </h3>
       <p class="text-sm sm:text-base text-brand-softBrown leading-relaxed">
-        Bolinhas de Natal personalizadas com foto da família e laços especiais, embalagens temáticas de Páscoa e mimos exclusivos para datas comemorativas. Membros do Clube garantem <strong class="text-brand-brown">15% OFF</strong> e prioridade na produção.
+        Bolinhas de Natal personalizadas com foto da família e laços especiais, embalagens temáticas de Páscoa, kits de Dia dos Pais e mimos exclusivos para datas comemorativas. Membros do Clube garantem <strong class="text-brand-brown">15% OFF</strong> e prioridade na produção.
       </p>
       <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
         <a
@@ -132,6 +165,87 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
     </div>
   </div>
 
+  <!-- Galeria Completa do Instagram @mania.daarte por Categoria -->
+  <div id="galeria-instagram" class="mt-16 pt-12 border-t border-brand-brown/10">
+    <div class="text-center max-w-2xl mx-auto mb-8 space-y-3">
+      <span class="text-xs uppercase tracking-[0.2em] text-brand-terracotta font-semibold">
+        Portfólio Real • @mania.daarte
+      </span>
+      <h3 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-brown">
+        Galeria Completa por Categoria ({totalGalleryPhotos} fotos)
+      </h3>
+      <p class="text-sm sm:text-base text-brand-softBrown">
+        Escolha uma seção abaixo para ver todos os modelos reais produzidos no nosso ateliê e clique em qualquer foto para ampliar apenas dentro da categoria selecionada.
+      </p>
+
+      <!-- Abas da Galeria -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-3" id="gallery-tabs" role="tablist" aria-label="Categorias da Galeria Instagram">
+        {galleryOrder.map((catKey, tabIdx) => {
+          const cat = galeria[catKey];
+          if (!cat) return null;
+          const isActive = tabIdx === 0;
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isActive ? "true" : "false"}
+              data-gallery-tab={catKey}
+              class={`gallery-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                isActive
+                  ? "bg-brand-brown text-paper-warm shadow-sm"
+                  : "bg-paper-warm text-brand-brown hover:bg-brand-brown/10 border border-brand-brown/10"
+              }`}
+            >
+              {cat.aba} ({cat.fotos.length})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Painéis por Categoria -->
+    {galleryOrder.map((catKey, panelIdx) => {
+      const cat = galeria[catKey];
+      if (!cat) return null;
+      const isVisible = panelIdx === 0;
+      const catWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(cat.whatsappMsg)}`;
+      return (
+        <div
+          data-gallery-panel={catKey}
+          class={`gallery-panel ${isVisible ? "block" : "hidden"}`}
+        >
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+            {cat.fotos.map((foto, photoIdx) => (
+              <button
+                type="button"
+                class="lightbox-trigger group/thumb bg-paper-warm p-1.5 sm:p-2 rounded-2xl border border-brand-brown/10 shadow-sm hover:shadow-paper transition-all duration-200 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-terracotta"
+                data-lightbox-gallery={catKey}
+                data-lightbox-index={photoIdx}
+                data-lightbox-src={foto.src}
+                data-lightbox-title={cat.titulo}
+                data-lightbox-category={cat.aba}
+                data-lightbox-whatsapp={catWhatsappUrl}
+                aria-label={`Ampliar ${foto.alt}`}
+              >
+                <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-white ring-1 ring-brand-brown/10">
+                  <img
+                    src={foto.src}
+                    alt={foto.alt}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
+                  />
+                  <span class="absolute bottom-2 right-2 bg-white/90 text-brand-brown text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs border border-brand-brown/10 opacity-0 group-hover/thumb:opacity-100 transition-opacity">
+                    #{photoIdx + 1}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
   <!-- Card de Encomenda Personalizada Especial -->
   <div class="mt-14 p-8 sm:p-10 rounded-3xl bg-pastel-peach/60 border border-brand-rose/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
     <div class="space-y-2 text-center sm:text-left">
@@ -152,7 +266,7 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
     </a>
   </div>
 
-  <!-- Lightbox Modal para Visualização Ampliada das Fotos -->
+  <!-- Lightbox Modal Exclusivo por Categoria -->
   <div
     id="photo-lightbox"
     role="dialog"
@@ -162,7 +276,7 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
   >
     <div
       id="lightbox-panel"
-      class="relative w-full max-w-2xl bg-paper rounded-3xl p-4 sm:p-6 shadow-2xl border border-brand-brown/15 max-h-[92vh] flex flex-col gap-4"
+      class="relative w-full max-w-2xl bg-paper rounded-3xl p-4 sm:p-6 shadow-2xl border border-brand-brown/15 max-h-[94vh] flex flex-col gap-3 sm:gap-4"
     >
       <!-- Cabeçalho do Modal -->
       <div class="flex items-start justify-between gap-3">
@@ -204,7 +318,7 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
           id="lightbox-img"
           src=""
           alt=""
-          class="w-full max-h-[62vh] object-contain rounded-xl bg-white shadow-sm"
+          class="w-full max-h-[52vh] object-contain rounded-xl bg-white shadow-sm"
         />
 
         <button
@@ -218,6 +332,13 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
           </svg>
         </button>
       </div>
+
+      <!-- Faixa de Miniaturas da Categoria Atual -->
+      <div
+        id="lightbox-thumbs"
+        class="flex items-center gap-2 overflow-x-auto py-1 px-0.5 scroll-smooth"
+        aria-label="Miniaturas da categoria"
+      ></div>
 
       <!-- Rodapé com Contador e CTA WhatsApp -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -241,15 +362,72 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
   </div>
 </section>
 
+<script type="application/json" id="galeria-data" set:html={JSON.stringify(galeria)}></script>
+
 <script>
+  interface GaleriaFoto {
+    src: string;
+    alt: string;
+  }
+
+  interface GaleriaCategoria {
+    titulo: string;
+    aba: string;
+    whatsappMsg: string;
+    fotos: GaleriaFoto[];
+  }
+
+  const whatsappNumber = "817084150288";
+  const galeriaEl = document.getElementById('galeria-data');
+  const galeria: Record<string, GaleriaCategoria> = galeriaEl
+    ? JSON.parse(galeriaEl.textContent || '{}')
+    : {};
+
+  // Filtros de categoria da vitrine principal
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const productCards = document.querySelectorAll<HTMLElement>('#products-container > article');
+
+  // Abas da galeria completa
+  const galleryTabBtns = document.querySelectorAll<HTMLButtonElement>('.gallery-tab-btn');
+  const galleryPanels = document.querySelectorAll<HTMLElement>('.gallery-panel');
+
+  function activateGalleryTab(targetKey: string) {
+    galleryTabBtns.forEach((btn) => {
+      const key = btn.getAttribute('data-gallery-tab');
+      const isSelected = key === targetKey;
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      if (isSelected) {
+        btn.classList.remove('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
+        btn.classList.add('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
+      } else {
+        btn.classList.remove('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
+        btn.classList.add('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
+      }
+    });
+
+    galleryPanels.forEach((panel) => {
+      const key = panel.getAttribute('data-gallery-panel');
+      if (key === targetKey) {
+        panel.classList.remove('hidden');
+        panel.classList.add('block', 'animate-fadeIn');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('block');
+      }
+    });
+  }
+
+  galleryTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetKey = btn.getAttribute('data-gallery-tab');
+      if (targetKey) activateGalleryTab(targetKey);
+    });
+  });
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
 
-      // Atualiza estado visual dos botões
       filterBtns.forEach((b) => {
         b.classList.remove('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
         b.classList.add('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
@@ -257,7 +435,6 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
       btn.classList.remove('bg-paper-warm', 'text-brand-brown', 'border', 'border-brand-brown/10');
       btn.classList.add('bg-brand-brown', 'text-paper-warm', 'shadow-sm');
 
-      // Filtra os cards
       productCards.forEach((card) => {
         const category = card.getAttribute('data-category');
         if (filter === 'all' || category === filter) {
@@ -267,10 +444,14 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
           card.style.display = 'none';
         }
       });
+
+      if (filter && filter !== 'all' && galeria[filter]) {
+        activateGalleryTab(filter);
+      }
     });
   });
 
-  // Lightbox para ampliação das fotos
+  // Lightbox exclusivo por categoria
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxPanel = document.getElementById('lightbox-panel');
   const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
@@ -278,43 +459,120 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
   const lightboxCategory = document.getElementById('lightbox-category');
   const lightboxCounter = document.getElementById('lightbox-counter');
   const lightboxWhatsapp = document.getElementById('lightbox-whatsapp') as HTMLAnchorElement | null;
+  const lightboxThumbs = document.getElementById('lightbox-thumbs');
   const lightboxClose = document.getElementById('lightbox-close');
   const lightboxPrev = document.getElementById('lightbox-prev');
   const lightboxNext = document.getElementById('lightbox-next');
-  const allTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>('.lightbox-trigger'));
 
-  let visibleTriggers: HTMLButtonElement[] = [];
+  let activeCategoryKey = '';
+  let activeCategory: GaleriaCategoria | null = null;
+  let activeFotos: GaleriaFoto[] = [];
   let currentIndex = 0;
+  let initialIndex = -1;
+  let initialTitle = '';
+  let initialWhatsapp = '';
 
-  function getVisibleTriggers(): HTMLButtonElement[] {
-    return allTriggers.filter((trigger) => {
-      const parentArticle = trigger.closest('article');
-      return !parentArticle || parentArticle.style.display !== 'none';
+  function buildThumbnails() {
+    if (!lightboxThumbs) return;
+    lightboxThumbs.innerHTML = '';
+
+    activeFotos.forEach((foto, idx) => {
+      const thumbBtn = document.createElement('button');
+      thumbBtn.type = 'button';
+      thumbBtn.setAttribute('aria-label', `Ver foto ${idx + 1} de ${activeFotos.length}`);
+      thumbBtn.className =
+        'shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border border-brand-brown/15 bg-white transition-all duration-150 focus:outline-none opacity-60 hover:opacity-100';
+
+      const thumbImg = document.createElement('img');
+      thumbImg.src = foto.src;
+      thumbImg.alt = foto.alt;
+      thumbImg.loading = 'lazy';
+      thumbImg.className = 'w-full h-full object-cover';
+
+      thumbBtn.appendChild(thumbImg);
+      thumbBtn.addEventListener('click', () => renderLightbox(idx));
+      lightboxThumbs.appendChild(thumbBtn);
+    });
+  }
+
+  function updateThumbnailHighlight() {
+    if (!lightboxThumbs) return;
+    const buttons = Array.from(lightboxThumbs.children) as HTMLButtonElement[];
+    buttons.forEach((btn, idx) => {
+      if (idx === currentIndex) {
+        btn.classList.remove('opacity-60');
+        btn.classList.add('ring-2', 'ring-brand-terracotta', 'opacity-100');
+        btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      } else {
+        btn.classList.remove('ring-2', 'ring-brand-terracotta', 'opacity-100');
+        btn.classList.add('opacity-60');
+      }
     });
   }
 
   function renderLightbox(index: number) {
-    if (!visibleTriggers.length || !lightboxImg) return;
-    currentIndex = (index + visibleTriggers.length) % visibleTriggers.length;
-    const item = visibleTriggers[currentIndex];
-    const src = item.getAttribute('data-lightbox-src') || '';
-    const title = item.getAttribute('data-lightbox-title') || '';
-    const category = item.getAttribute('data-lightbox-category') || '';
-    const whatsapp = item.getAttribute('data-lightbox-whatsapp') || '#';
+    if (!activeFotos.length || !lightboxImg || !activeCategory) return;
+    currentIndex = (index + activeFotos.length) % activeFotos.length;
+    const foto = activeFotos[currentIndex];
 
-    lightboxImg.src = src;
-    lightboxImg.alt = title;
-    if (lightboxTitle) lightboxTitle.textContent = title;
-    if (lightboxCategory) lightboxCategory.textContent = category;
-    if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${visibleTriggers.length}`;
-    if (lightboxWhatsapp) lightboxWhatsapp.href = whatsapp;
+    lightboxImg.src = foto.src;
+    lightboxImg.alt = foto.alt;
+
+    if (lightboxCategory) {
+      lightboxCategory.textContent = activeCategory.aba;
+    }
+
+    if (lightboxTitle) {
+      lightboxTitle.textContent =
+        currentIndex === initialIndex && initialTitle
+          ? initialTitle
+          : activeCategory.titulo;
+    }
+
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeCategory.aba} • ${currentIndex + 1} / ${activeFotos.length}`;
+    }
+
+    if (lightboxWhatsapp) {
+      const defaultWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(activeCategory.whatsappMsg)}`;
+      lightboxWhatsapp.href =
+        currentIndex === initialIndex && initialWhatsapp ? initialWhatsapp : defaultWa;
+    }
+
+    updateThumbnailHighlight();
   }
 
   function openLightbox(trigger: HTMLButtonElement) {
     if (!lightbox) return;
-    visibleTriggers = getVisibleTriggers();
-    const idx = visibleTriggers.indexOf(trigger);
-    renderLightbox(idx >= 0 ? idx : 0);
+    const galleryKey = trigger.getAttribute('data-lightbox-gallery') || '';
+    const cat = galeria[galleryKey];
+    if (!cat || !cat.fotos.length) return;
+
+    activeCategoryKey = galleryKey;
+    activeCategory = cat;
+    activeFotos = cat.fotos;
+
+    const attrIndex = trigger.getAttribute('data-lightbox-index');
+    const src = trigger.getAttribute('data-lightbox-src') || '';
+    let startIdx = 0;
+
+    if (attrIndex !== null && attrIndex !== '') {
+      const parsed = Number.parseInt(attrIndex, 10);
+      if (!Number.isNaN(parsed) && parsed >= 0 && parsed < activeFotos.length) {
+        startIdx = parsed;
+      }
+    } else if (src) {
+      const found = activeFotos.findIndex((f) => f.src === src);
+      startIdx = found >= 0 ? found : 0;
+    }
+
+    initialIndex = startIdx;
+    initialTitle = trigger.getAttribute('data-lightbox-title') || cat.titulo;
+    initialWhatsapp = trigger.getAttribute('data-lightbox-whatsapp') || '';
+
+    buildThumbnails();
+    renderLightbox(startIdx);
+
     lightbox.classList.remove('hidden');
     lightbox.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -327,7 +585,7 @@ const instagramUrl = "https://www.instagram.com/mania.daarte/";
     document.body.style.overflow = '';
   }
 
-  allTriggers.forEach((trigger) => {
+  document.querySelectorAll<HTMLButtonElement>('.lightbox-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => openLightbox(trigger));
   });
 

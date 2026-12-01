@@ -1,0 +1,565 @@
+{
+  "cadernos": {
+    "titulo": "Cadernos, Agendas & Planners",
+    "aba": "Cadernos & Agendas",
+    "whatsappMsg": "Olá! Vi a galeria de Cadernos e Agendas no site e gostaria de fazer um orçamento personalizado.",
+    "fotos": [
+      {
+        "src": "/images/galeria/cadernos/cadernos-01.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 1"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-02.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 2"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-03.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 3"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-04.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 4"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-05.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 5"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-06.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 6"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-07.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 7"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-08.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 8"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-09.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 9"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-10.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 10"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-11.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 11"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-12.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 12"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-13.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 13"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-14.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 14"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-15.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 15"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-16.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 16"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-17.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 17"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-18.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 18"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-19.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 19"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-20.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 20"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-21.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 21"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-22.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 22"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-23.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 23"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-24.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 24"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-25.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 25"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-26.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 26"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-27.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 27"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-28.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 28"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-29.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 29"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-30.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 30"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-31.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 31"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-32.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 32"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-33.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 33"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-34.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 34"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-35.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 35"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-36.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 36"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-37.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 37"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-38.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 38"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-39.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 39"
+      },
+      {
+        "src": "/images/galeria/cadernos/cadernos-40.webp",
+        "alt": "Caderno, Agenda ou Planner Personalizado Mania da Arte - Modelo 40"
+      }
+    ]
+  },
+  "topos": {
+    "titulo": "Topos de Bolo em Camadas & 3D",
+    "aba": "Topos de Bolo",
+    "whatsappMsg": "Olá! Vi a galeria de Topos de Bolo no site e gostaria de pedir um orçamento personalizado.",
+    "fotos": [
+      {
+        "src": "/images/galeria/topos/topos-01.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 1"
+      },
+      {
+        "src": "/images/galeria/topos/topos-02.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 2"
+      },
+      {
+        "src": "/images/galeria/topos/topos-03.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 3"
+      },
+      {
+        "src": "/images/galeria/topos/topos-04.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 4"
+      },
+      {
+        "src": "/images/galeria/topos/topos-05.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 5"
+      },
+      {
+        "src": "/images/galeria/topos/topos-06.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 6"
+      },
+      {
+        "src": "/images/galeria/topos/topos-07.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 7"
+      },
+      {
+        "src": "/images/galeria/topos/topos-08.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 8"
+      },
+      {
+        "src": "/images/galeria/topos/topos-09.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 9"
+      },
+      {
+        "src": "/images/galeria/topos/topos-10.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 10"
+      },
+      {
+        "src": "/images/galeria/topos/topos-11.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 11"
+      },
+      {
+        "src": "/images/galeria/topos/topos-12.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 12"
+      },
+      {
+        "src": "/images/galeria/topos/topos-13.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 13"
+      },
+      {
+        "src": "/images/galeria/topos/topos-14.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 14"
+      },
+      {
+        "src": "/images/galeria/topos/topos-15.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 15"
+      },
+      {
+        "src": "/images/galeria/topos/topos-16.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 16"
+      },
+      {
+        "src": "/images/galeria/topos/topos-17.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 17"
+      },
+      {
+        "src": "/images/galeria/topos/topos-18.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 18"
+      },
+      {
+        "src": "/images/galeria/topos/topos-19.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 19"
+      },
+      {
+        "src": "/images/galeria/topos/topos-20.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 20"
+      },
+      {
+        "src": "/images/galeria/topos/topos-21.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 21"
+      },
+      {
+        "src": "/images/galeria/topos/topos-22.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 22"
+      },
+      {
+        "src": "/images/galeria/topos/topos-23.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 23"
+      },
+      {
+        "src": "/images/galeria/topos/topos-24.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 24"
+      },
+      {
+        "src": "/images/galeria/topos/topos-25.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 25"
+      },
+      {
+        "src": "/images/galeria/topos/topos-26.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 26"
+      },
+      {
+        "src": "/images/galeria/topos/topos-27.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 27"
+      },
+      {
+        "src": "/images/galeria/topos/topos-28.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 28"
+      },
+      {
+        "src": "/images/galeria/topos/topos-29.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 29"
+      },
+      {
+        "src": "/images/galeria/topos/topos-30.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 30"
+      },
+      {
+        "src": "/images/galeria/topos/topos-31.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 31"
+      },
+      {
+        "src": "/images/galeria/topos/topos-32.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 32"
+      },
+      {
+        "src": "/images/galeria/topos/topos-33.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 33"
+      },
+      {
+        "src": "/images/galeria/topos/topos-34.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 34"
+      },
+      {
+        "src": "/images/galeria/topos/topos-35.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 35"
+      },
+      {
+        "src": "/images/galeria/topos/topos-36.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 36"
+      },
+      {
+        "src": "/images/galeria/topos/topos-37.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 37"
+      },
+      {
+        "src": "/images/galeria/topos/topos-38.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 38"
+      },
+      {
+        "src": "/images/galeria/topos/topos-39.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 39"
+      },
+      {
+        "src": "/images/galeria/topos/topos-40.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 40"
+      },
+      {
+        "src": "/images/galeria/topos/topos-41.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 41"
+      },
+      {
+        "src": "/images/galeria/topos/topos-42.webp",
+        "alt": "Topo de Bolo Personalizado Mania da Arte - Modelo 42"
+      }
+    ]
+  },
+  "festas": {
+    "titulo": "Kit Festa, Caixas & Lembrancinhas",
+    "aba": "Kit Festa & Caixas",
+    "whatsappMsg": "Olá! Vi a galeria de Kits Festa, Caixas e Lembrancinhas no site e gostaria de fazer um orçamento.",
+    "fotos": [
+      {
+        "src": "/images/galeria/festas/festas-01.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 1"
+      },
+      {
+        "src": "/images/galeria/festas/festas-02.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 2"
+      },
+      {
+        "src": "/images/galeria/festas/festas-03.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 3"
+      },
+      {
+        "src": "/images/galeria/festas/festas-04.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 4"
+      },
+      {
+        "src": "/images/galeria/festas/festas-05.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 5"
+      },
+      {
+        "src": "/images/galeria/festas/festas-06.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 6"
+      },
+      {
+        "src": "/images/galeria/festas/festas-07.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 7"
+      },
+      {
+        "src": "/images/galeria/festas/festas-08.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 8"
+      },
+      {
+        "src": "/images/galeria/festas/festas-09.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 9"
+      },
+      {
+        "src": "/images/galeria/festas/festas-10.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 10"
+      },
+      {
+        "src": "/images/galeria/festas/festas-11.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 11"
+      },
+      {
+        "src": "/images/galeria/festas/festas-12.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 12"
+      },
+      {
+        "src": "/images/galeria/festas/festas-13.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 13"
+      },
+      {
+        "src": "/images/galeria/festas/festas-14.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 14"
+      },
+      {
+        "src": "/images/galeria/festas/festas-15.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 15"
+      },
+      {
+        "src": "/images/galeria/festas/festas-16.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 16"
+      },
+      {
+        "src": "/images/galeria/festas/festas-17.webp",
+        "alt": "Kit Festa, Caixa ou Lembrancinha Personalizada Mania da Arte - Modelo 17"
+      }
+    ]
+  },
+  "corporativo": {
+    "titulo": "Cartões, TAGs & Etiquetas",
+    "aba": "Cartões, TAGs & Etiquetas",
+    "whatsappMsg": "Olá! Vi a galeria de Cartões, TAGs e Etiquetas no site e gostaria de solicitar um orçamento.",
+    "fotos": [
+      {
+        "src": "/images/galeria/corporativo/corporativo-01.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 1"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-02.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 2"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-03.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 3"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-04.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 4"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-05.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 5"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-06.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 6"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-07.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 7"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-08.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 8"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-09.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 9"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-10.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 10"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-11.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 11"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-12.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 12"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-13.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 13"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-14.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 14"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-15.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 15"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-16.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 16"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-17.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 17"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-18.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 18"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-19.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 19"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-20.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 20"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-21.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 21"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-22.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 22"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-23.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 23"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-24.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 24"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-25.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 25"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-26.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 26"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-27.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 27"
+      },
+      {
+        "src": "/images/galeria/corporativo/corporativo-28.webp",
+        "alt": "Cartão de Visita, TAG ou Etiqueta Personalizada Mania da Arte - Modelo 28"
+      }
+    ]
+  },
+  "sazonais": {
+    "titulo": "Coleções Sazonais (Natal & Datas Especiais)",
+    "aba": "Sazonais & Datas",
+    "whatsappMsg": "Olá! Vi as coleções sazonais no site e gostaria de saber os modelos disponíveis.",
+    "fotos": [
+      {
+        "src": "/images/galeria/sazonais/sazonais-01.webp",
+        "alt": "Coleção Sazonal e Datas Especiais Mania da Arte - Modelo 1"
+      },
+      {
+        "src": "/images/galeria/sazonais/sazonais-02.webp",
+        "alt": "Coleção Sazonal e Datas Especiais Mania da Arte - Modelo 2"
+      },
+      {
+        "src": "/images/galeria/sazonais/sazonais-03.webp",
+        "alt": "Coleção Sazonal e Datas Especiais Mania da Arte - Modelo 3"
+      },
+      {
+        "src": "/images/galeria/sazonais/sazonais-04.webp",
+        "alt": "Coleção Sazonal e Datas Especiais Mania da Arte - Modelo 4"
+      },
+      {
+        "src": "/images/galeria/sazonais/sazonais-05.webp",
+        "alt": "Coleção Sazonal e Datas Especiais Mania da Arte - Modelo 5"
+      }
+    ]
+  }
+}

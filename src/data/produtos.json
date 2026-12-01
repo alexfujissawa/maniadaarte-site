@@ -6,7 +6,7 @@
     "subcategoria": "Cadernos",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/caderno-personalizado-mania.jpg",
+    "imagem": "/images/galeria/cadernos/cadernos-01.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Quero encomendar um caderno personalizado e aproveitar os 15% de desconto do Clube Mania da Arte!"
   },
@@ -17,7 +17,7 @@
     "subcategoria": "Cadernos",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/caderno-versiculos-floral.jpg",
+    "imagem": "/images/galeria/cadernos/cadernos-02.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Vi o Caderno de Versículos no site e gostaria de fazer um pedido personalizado."
   },
@@ -28,7 +28,7 @@
     "subcategoria": "Agendas",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/agenda-anual-personalizada.jpg",
+    "imagem": "/images/galeria/cadernos/cadernos-03.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Gostaria de encomendar uma agenda personalizada (1dpp ou 2dpp) com a minha marca ou nome."
   },
@@ -39,7 +39,7 @@
     "subcategoria": "Topo de Bolo",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/topo-bolo-mesversario-cha.jpg",
+    "imagem": "/images/galeria/topos/topos-01.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Gostaria de fazer um orçamento de Topo de Bolo para mêsversário ou chá."
   },
@@ -50,7 +50,7 @@
     "subcategoria": "Topo de Bolo",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/topo-bolo-3d-flores.jpg",
+    "imagem": "/images/galeria/topos/topos-02.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Quero encomendar um Topo de Bolo 3D com flores de papel personalizado."
   },
@@ -61,7 +61,7 @@
     "subcategoria": "Topo de Bolo",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/topo-bolo-camadas-tematico.jpg",
+    "imagem": "/images/galeria/topos/topos-03.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Gostaria de um orçamento de Topo de Bolo em camadas temático."
   },
@@ -72,7 +72,7 @@
     "subcategoria": "Kit Festa",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/kit-festa-display-topo.jpg",
+    "imagem": "/images/galeria/festas/festas-01.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Quero saber os valores e temas disponíveis para o Kit Festa completo (display de mesa + topo)."
   },
@@ -83,7 +83,7 @@
     "subcategoria": "Caixas",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/caixinha-milk-lembrancinha.jpg",
+    "imagem": "/images/galeria/festas/festas-02.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Vi as caixinhas milk personalizadas no site e gostaria de fazer um orçamento para minha festa."
   },
@@ -94,7 +94,7 @@
     "subcategoria": "Caixas",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/caixa-milk-laco-cetim.jpg",
+    "imagem": "/images/galeria/festas/festas-03.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Gostaria de encomendar caixas personalizadas com laço de cetim para lembrancinha."
   },
@@ -105,7 +105,7 @@
     "subcategoria": "Cartões",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/cartao-visita-qrcode.jpg",
+    "imagem": "/images/galeria/corporativo/corporativo-01.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Quero produzir meus cartões de visita com QR Code ou cartão fidelidade para o meu negócio."
   },
@@ -116,7 +116,7 @@
     "subcategoria": "Etiquetas",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/etiquetas-adesivas-negocios.jpg",
+    "imagem": "/images/galeria/corporativo/corporativo-02.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Gostaria de fazer um orçamento de etiquetas adesivas personalizadas para embalagens e produtos."
   },
@@ -127,7 +127,7 @@
     "subcategoria": "TAGs",
     "preco": "Sob consulta",
     "avisoClube": "✨ Membros do Clube: 15% de desconto neste item",
-    "imagem": "/images/produtos/tags-papelaria-eventos.jpg",
+    "imagem": "/images/galeria/corporativo/corporativo-03.webp",
     "corFundoPastel": "bg-[#F7F4EE]",
     "whatsappMsg": "Olá! Vi as TAGs com ilhós e papelaria para eventos no site e gostaria de solicitar um orçamento."
   }
