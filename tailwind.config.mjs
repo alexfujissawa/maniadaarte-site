@@ -26,8 +26,8 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Playfair Display"', '"Noto Serif JP"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', '"Noto Sans JP"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         'paper': '0 4px 20px -2px rgba(74, 62, 64, 0.06), 0 2px 6px -1px rgba(74, 62, 64, 0.04)',

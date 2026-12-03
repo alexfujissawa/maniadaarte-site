@@ -1,0 +1,221 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import { getCollection } from "astro:content";
+import { SITE_CONFIG, buildContactUrl } from "../../../config/site";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog-jp");
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const categoriaLabels: Record<string, string> = {
+  "lembrancinhas": "記念ギフト",
+  "festas-infantis": "キッズパーティー",
+  "topos-de-bolo": "ケーキトッパー",
+  "presentes-afetivos": "名入れプレゼント",
+  "dicas-de-decoracao": "飾り付けアイデア",
+  "rotina": "手帳・スケジュール",
+  "corporativo": "店舗・ビジネス＆名刺",
+};
+
+function formatarData(data: Date) {
+  return new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(data);
+}
+
+const contactUrl = buildContactUrl(
+  "ja",
+  `こんにちは！Mania da Arteのブログ記事「${post.data.titulo}」を拝見し、オーダー制作について相談したくご連絡いたしました。`
+);
+const alternatePtPath = post.data.ptSlug ? `/blog/${post.data.ptSlug}` : "/blog";
+const canonicalPath = `/jp/blog/${post.slug}`;
+---
+
+<Layout
+  locale="ja"
+  title={`${post.data.titulo} | Mania da Arte ブログ`}
+  description={post.data.descricao}
+  canonicalPath={canonicalPath}
+  alternatePtPath={alternatePtPath}
+  alternateJaPath={canonicalPath}
+>
+  <Header locale="ja" alternateUrl={alternatePtPath} />
+
+  <main class="py-10 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
+
+    <!-- パンくずリスト -->
+    <nav class="mb-8 text-xs text-brand-softBrown/80 flex items-center gap-2">
+      <a href="/jp" class="hover:text-brand-terracotta transition-colors">ホーム</a>
+      <span>/</span>
+      <a href="/jp/blog" class="hover:text-brand-terracotta transition-colors">ブログ</a>
+      <span>/</span>
+      <span class="text-brand-brown truncate font-medium">{post.data.titulo}</span>
+    </nav>
+
+    <!-- 記事本文カード -->
+    <article class="bg-white rounded-3xl p-6 sm:p-12 border border-brand-brown/10 shadow-paper">
+
+      <!-- 記事ヘッダー -->
+      <header class="space-y-4 pb-8 border-b border-brand-brown/10">
+        <div class="flex items-center gap-3">
+          <span class="bg-pastel-peach text-brand-brown text-xs uppercase font-bold tracking-wider px-3 py-1 rounded-full border border-brand-rose/30">
+            {categoriaLabels[post.data.categoria] || post.data.categoria}
+          </span>
+          <span class="text-xs text-brand-softBrown">
+            {formatarData(post.data.data)}
+          </span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-brown leading-tight">
+          {post.data.titulo}
+        </h1>
+
+        <p class="text-base sm:text-lg text-brand-softBrown leading-relaxed italic">
+          {post.data.descricao}
+        </p>
+
+        <!-- アイキャッチ画像 -->
+        <div class={`w-full aspect-[16/9] ${post.data.corFundoPastel} rounded-2xl overflow-hidden my-6 shadow-inner relative flex items-center justify-center`}>
+          <img
+            src={post.data.imagem}
+            alt={post.data.titulo}
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        {post.data.imagemCredito && (
+          <p class="text-[11px] text-brand-softBrown/60 text-right -mt-4">
+            {post.data.imagemCredito}
+          </p>
+        )}
+      </header>
+
+      <!-- Markdown 本文 -->
+      <div class="prose-content py-8 text-brand-brown leading-relaxed space-y-6 text-base sm:text-lg">
+        <Content />
+      </div>
+
+      <!-- LINE相談＆クラブ入会CTAボックス -->
+      <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-paper-warm border border-brand-rose/40 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-brand-terracotta text-lg">✨</span>
+          <h3 class="font-serif text-xl font-bold text-brand-brown">
+            オリジナル制作のご相談・お見積りはこちら
+          </h3>
+        </div>
+        <p class="text-sm text-brand-softBrown leading-relaxed">
+          日本のアトリエにて上質な用紙で丁寧にお作りし、日本全国へお届けします。<strong>Mania da Arte クラブ（月額¥500）</strong>にご入会いただくと、ご注文がいつでも <strong>15% OFF</strong> になります！
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand-brown text-paper-warm font-semibold text-sm hover:bg-brand-darkBrown transition-colors shadow"
+          >
+            <span>公式LINEで相談・注文する</span>
+          </a>
+          <a
+            href={SITE_CONFIG.ja.squareClubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-brand-brown/30 text-brand-brown font-semibold text-sm hover:bg-white transition-colors"
+          >
+            クラブに入会する（¥500/月）
+          </a>
+        </div>
+      </div>
+
+      <!-- タグ -->
+      {post.data.tags.length > 0 && (
+        <div class="mt-8 pt-6 border-t border-brand-brown/10 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-brand-softBrown font-bold uppercase tracking-wider">タグ：</span>
+          {post.data.tags.map((tag: string) => (
+            <span class="text-xs bg-paper-warm text-brand-softBrown px-3 py-1 rounded-full border border-brand-brown/10">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <!-- 一覧へ戻る -->
+      <div class="mt-10 pt-6 border-t border-brand-brown/10 flex justify-between items-center">
+        <a
+          href="/jp/blog"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-brand-brown hover:text-brand-terracotta transition-colors"
+        >
+          <span>← 記事一覧に戻る</span>
+        </a>
+      </div>
+
+    </article>
+  </main>
+
+  <Footer locale="ja" alternateUrl={alternatePtPath} />
+</Layout>
+
+<style is:global>
+  .prose-content h2 {
+    font-family: "Playfair Display", "Noto Serif JP", Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #4A3E40;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-content h3 {
+    font-family: "Playfair Display", "Noto Serif JP", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #4A3E40;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-content p {
+    color: #6B5E60;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+  }
+  .prose-content ul,
+  .prose-content ol {
+    padding-left: 1.5rem;
+    color: #6B5E60;
+    margin-bottom: 1.25rem;
+  }
+  .prose-content ul {
+    list-style-type: disc;
+  }
+  .prose-content ol {
+    list-style-type: decimal;
+  }
+  .prose-content li {
+    margin-bottom: 0.5rem;
+  }
+  .prose-content strong {
+    color: #4A3E40;
+    font-weight: 700;
+  }
+  .prose-content hr {
+    border-color: rgba(74, 62, 64, 0.12);
+    margin: 2rem 0;
+  }
+  .prose-content img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    margin: 1.75rem 0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(74, 62, 64, 0.1);
+  }
+</style>

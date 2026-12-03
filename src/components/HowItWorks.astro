@@ -1,43 +1,89 @@
 ---
-const steps = [
-  {
-    number: "01",
-    titulo: "Escolha seu Modelo",
-    descricao: "Navegue pelo nosso catálogo de cadernos, topos de bolo, lembrancinhas ou cartões comerciais.",
-    fundo: "bg-pastel-rose",
-  },
-  {
-    number: "02",
-    titulo: "Envie no WhatsApp",
-    descricao: "Clique no botão de pedido do item. A mensagem já vai pronta com o seu cupom do Clube Mania da Arte.",
-    fundo: "bg-pastel-peach",
-  },
-  {
-    number: "03",
-    titulo: "Personalização & Aprovação",
-    descricao: "Alinhamos cores, nomes, temas e enviamos a prévia digital para você aprovar antes da impressão.",
-    fundo: "bg-pastel-mint",
-  },
-  {
-    number: "04",
-    titulo: "Envio Rápido no Japão",
-    descricao: "Embalagem protetora especial e envio seguro para qualquer província do Japão via Japan Post ou Yamato.",
-    fundo: "bg-pastel-lavender",
-  },
-];
+import type { Locale } from "../config/site";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt" } = Astro.props;
+const isJa = locale === "ja";
+
+const steps = isJa
+  ? [
+      {
+        number: "01",
+        titulo: "お好みのデザインを選ぶ",
+        descricao:
+          "ノート・手帳、ケーキトッパー、ギフト箱、名刺など、カタログとギャラリーからご希望のアイテムをお選びください。",
+        fundo: "bg-pastel-rose",
+      },
+      {
+        number: "02",
+        titulo: "公式LINEで相談・注文",
+        descricao:
+          "商品のボタンをタップしてご連絡ください。クラブ会員様の15% OFF適用もスムーズにご案内いたします。",
+        fundo: "bg-pastel-peach",
+      },
+      {
+        number: "03",
+        titulo: "デザイン制作＆事前確認",
+        descricao:
+          "お色味・お名前・テーマをご相談のうえ、印刷やカットに入る前にデジタル画像で仕上がりをご確認いただけます。",
+        fundo: "bg-pastel-mint",
+      },
+      {
+        number: "04",
+        titulo: "日本全国へ丁寧にお届け",
+        descricao:
+          "型崩れしない専用の保護梱包で、日本郵便またはヤマト運輸にて日本全国どちらの地域へも安全にお送りします。",
+        fundo: "bg-pastel-lavender",
+      },
+    ]
+  : [
+      {
+        number: "01",
+        titulo: "Escolha seu Modelo",
+        descricao:
+          "Navegue pelo nosso catálogo de cadernos, topos de bolo, lembrancinhas ou cartões comerciais.",
+        fundo: "bg-pastel-rose",
+      },
+      {
+        number: "02",
+        titulo: "Envie no WhatsApp",
+        descricao:
+          "Clique no botão de pedido do item. A mensagem já vai pronta com o seu cupom do Clube Mania da Arte.",
+        fundo: "bg-pastel-peach",
+      },
+      {
+        number: "03",
+        titulo: "Personalização & Aprovação",
+        descricao:
+          "Alinhamos cores, nomes, temas e enviamos a prévia digital para você aprovar antes da impressão.",
+        fundo: "bg-pastel-mint",
+      },
+      {
+        number: "04",
+        titulo: "Envio Rápido no Japão",
+        descricao:
+          "Embalagem protetora especial e envio seguro para qualquer província do Japão via Japan Post ou Yamato.",
+        fundo: "bg-pastel-lavender",
+      },
+    ];
 ---
 
 <section id="como-funciona" class="py-16 md:py-20 bg-paper-warm/50 border-t border-b border-brand-brown/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
       <span class="text-xs uppercase tracking-[0.2em] text-brand-softBrown font-semibold">
-        Simples e Transparente
+        {isJa ? "シンプルで安心" : "Simples e Transparente"}
       </span>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-brown">
-        Como Fazer Seu Pedido
+        {isJa ? "ご注文の流れ" : "Como Fazer Seu Pedido"}
       </h2>
       <p class="text-sm text-brand-softBrown">
-        Sem complicação de carrinho: atendimento humano e carinhoso direto no seu WhatsApp.
+        {isJa
+          ? "複雑なカート決済はありません。公式LINEで一つひとつ丁寧にご相談を承ります。"
+          : "Sem complicação de carrinho: atendimento humano e carinhoso direto no seu WhatsApp."}
       </p>
     </div>
 
@@ -48,7 +94,9 @@ const steps = [
             <span class={`w-10 h-10 rounded-xl ${step.fundo} flex items-center justify-center font-serif font-bold text-brand-brown text-base`}>
               {step.number}
             </span>
-            <span class="text-[10px] uppercase font-bold tracking-wider text-brand-softBrown/70">Etapa</span>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-brand-softBrown/70">
+              {isJa ? "ステップ" : "Etapa"}
+            </span>
           </div>
           <div>
             <h3 class="font-serif text-lg font-bold text-brand-brown mb-1.5">{step.titulo}</h3>

@@ -1,11 +1,19 @@
 ---
+import { SITE_CONFIG, type Locale } from "../config/site";
+
 interface Props {
+  locale?: Locale;
   squareCheckoutUrl?: string;
 }
 
 const {
-  squareCheckoutUrl = "https://square.link/u/r7G7mVJC", // Link da Square Japão para assinatura recorrente de ¥500
+  locale = "pt",
+  squareCheckoutUrl,
 } = Astro.props;
+
+const isJa = locale === "ja";
+const resolvedSquareUrl = squareCheckoutUrl || SITE_CONFIG[locale].squareClubUrl;
+const portalUrl = isJa ? "/jp/clube/portal" : "/clube/portal";
 ---
 
 <section id="clube" class="relative overflow-hidden py-12 md:py-20 bg-gradient-to-b from-paper-warm/80 via-paper to-paper border-b border-brand-brown/10">
@@ -15,55 +23,84 @@ const {
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-10 lg:p-14 border border-brand-brown/15 shadow-paper transition-all duration-300 hover:shadow-paper-hover">
-      
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
+
         <!-- Conteúdo Textual / Conversão -->
         <div class="lg:col-span-7 space-y-6">
-          
+
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-rose border border-brand-rose/40 text-brand-brown text-xs sm:text-sm font-semibold tracking-wide">
               <span class="text-brand-terracotta">✨</span>
-              <span>Clube Mania da Arte • Japão</span>
+              <span>{isJa ? "Mania da Arte クラブ • 日本全国対応" : "Clube Mania da Arte • Japão"}</span>
             </div>
 
             <!-- Selo de Bônus com Símbolo de Mais (+) -->
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-terracotta text-white text-xs font-bold shadow-xs">
               <span class="w-4 h-4 rounded-full bg-white text-brand-terracotta flex items-center justify-center font-black text-[10px]">+</span>
-              <span>BÔNUS: 1 Topo de Bolo Grátis/ano</span>
+              <span>{isJa ? "特典：毎年ケーキトッパー1点無料" : "BÔNUS: 1 Topo de Bolo Grátis/ano"}</span>
             </div>
           </div>
 
-          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-brown leading-[1.15] tracking-tight">
-            Ganhe <span class="text-brand-terracotta underline decoration-pastel-rose decoration-wavy decoration-2">15% de desconto</span>
-            <span class="text-brand-brown inline-flex items-center gap-1 text-2xl sm:text-3xl font-medium">
-              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-terracotta text-white inline-flex items-center justify-center font-black text-xs sm:text-sm">+</span>
-              <span class="text-brand-terracotta font-serif font-bold">1 Topo de Bolo</span>
-            </span>
-          </h1>
+          {isJa ? (
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-brown leading-[1.2] tracking-tight">
+              全商品 <span class="text-brand-terracotta underline decoration-pastel-rose decoration-wavy decoration-2">15% OFF</span>
+              <span class="text-brand-brown inline-flex items-center gap-1.5 text-2xl sm:text-3xl font-medium ml-1">
+                <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-terracotta text-white inline-flex items-center justify-center font-black text-xs sm:text-sm">+</span>
+                <span class="text-brand-terracotta font-serif font-bold">ケーキトッパー1点無料</span>
+              </span>
+            </h1>
+          ) : (
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-brown leading-[1.15] tracking-tight">
+              Ganhe <span class="text-brand-terracotta underline decoration-pastel-rose decoration-wavy decoration-2">15% de desconto</span>
+              <span class="text-brand-brown inline-flex items-center gap-1 text-2xl sm:text-3xl font-medium">
+                <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-terracotta text-white inline-flex items-center justify-center font-black text-xs sm:text-sm">+</span>
+                <span class="text-brand-terracotta font-serif font-bold">1 Topo de Bolo</span>
+              </span>
+            </h1>
+          )}
 
           <p class="text-base sm:text-lg text-brand-softBrown leading-relaxed">
-            Seja para cadernos de rotina, topos de bolo inesquecíveis ou a papelaria do seu negócio: membros do nosso clube pagam menos em cada projeto artesanal feito no Japão.
+            {isJa
+              ? "毎日の手帳やノートから、思い出に残るケーキトッパー、お店のショップカードまで。クラブ会員様は、日本で一つひとつ丁寧にお作りするすべてのオーダー品をお得にご注文いただけます。"
+              : "Seja para cadernos de rotina, topos de bolo inesquecíveis ou a papelaria do seu negócio: membros do nosso clube pagam menos em cada projeto artesanal feito no Japão."}
           </p>
 
           <!-- Grid de Benefícios do Clube -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
             <div class="flex items-start gap-2.5">
               <div class="w-5 h-5 rounded-full bg-pastel-mint flex items-center justify-center shrink-0 mt-0.5 text-brand-brown font-bold text-xs">✓</div>
-              <p class="text-sm text-brand-brown font-medium"><strong class="font-bold">15% OFF garantido</strong> em todo o catálogo</p>
+              <p class="text-sm text-brand-brown font-medium">
+                {isJa
+                  ? <><strong class="font-bold">全カタログいつでも15% OFF</strong>でお得に注文</>
+                  : <><strong class="font-bold">15% OFF garantido</strong> em todo o catálogo</>}
+              </p>
             </div>
             <div class="flex items-start gap-2.5">
               <div class="w-5 h-5 rounded-full bg-pastel-peach flex items-center justify-center shrink-0 mt-0.5 text-brand-brown font-bold text-xs">✓</div>
-              <p class="text-sm text-brand-brown font-medium"><strong class="font-bold">Prioridade na fila</strong> de confecção artesanal</p>
+              <p class="text-sm text-brand-brown font-medium">
+                {isJa
+                  ? <><strong class="font-bold">制作スケジュール優先</strong>でスムーズにお届け</>
+                  : <><strong class="font-bold">Prioridade na fila</strong> de confecção artesanal</>}
+              </p>
             </div>
             <div class="flex items-start gap-2.5">
               <div class="w-5 h-5 rounded-full bg-pastel-rose flex items-center justify-center shrink-0 mt-0.5 text-brand-brown font-bold text-xs">✓</div>
-              <p class="text-sm text-brand-brown font-medium"><strong class="font-bold">Mimos surpresa</strong> adicionados às caixas</p>
+              <p class="text-sm text-brand-brown font-medium">
+                {isJa
+                  ? <><strong class="font-bold">会員限定ギフト</strong>をお届け時に同梱</>
+                  : <><strong class="font-bold">Mimos surpresa</strong> adicionados às caixas</>}
+              </p>
             </div>
             <div class="flex items-start gap-2.5">
               <div class="w-5 h-5 rounded-full bg-pastel-lavender flex items-center justify-center shrink-0 mt-0.5 text-brand-brown font-bold text-xs">✓</div>
-              <p class="text-sm text-brand-brown font-medium"><strong class="font-bold">Sem carência:</strong> cancele com 1 clique</p>
+              <p class="text-sm text-brand-brown font-medium">
+                {isJa
+                  ? <><strong class="font-bold">契約期間の縛りなし：</strong>いつでも簡単解約</>
+                  : <><strong class="font-bold">Sem carência:</strong> cancele com 1 clique</>}
+              </p>
             </div>
+
             <!-- Benefício de Aniversário de 12 Meses com Símbolo de Mais (+) Bem Visível -->
             <div class="sm:col-span-2 flex items-start gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-pastel-peach/90 via-white to-pastel-rose/50 border-2 border-brand-rose/60 shadow-sm">
               <div class="w-8 h-8 rounded-full bg-brand-terracotta text-white flex items-center justify-center shrink-0 font-black text-lg shadow-sm">
@@ -72,15 +109,19 @@ const {
               <div class="text-sm text-brand-brown flex-1">
                 <div class="flex items-center gap-2">
                   <span class="text-[10px] font-black uppercase tracking-wider bg-brand-terracotta text-white px-2 py-0.5 rounded-full">
-                    + BÔNUS INCLUSO
+                    {isJa ? "+ 会員特典付き" : "+ BÔNUS INCLUSO"}
                   </span>
-                  <span class="text-xs font-bold text-brand-terracotta">100% Grátis</span>
+                  <span class="text-xs font-bold text-brand-terracotta">{isJa ? "100% 無料" : "100% Grátis"}</span>
                 </div>
                 <p class="font-bold text-brand-brown text-sm sm:text-base mt-1">
-                  A cada 12 meses de Clube: ganhe 1 Topo de Bolo de presente! 🎂
+                  {isJa
+                    ? "12ヶ月継続ごとに：オーダーケーキトッパーを1点プレゼント！🎂"
+                    : "A cada 12 meses de Clube: ganhe 1 Topo de Bolo de presente! 🎂"}
                 </p>
                 <p class="text-[11px] text-brand-softBrown/80 mt-0.5 italic">
-                  *Nome + idade + tema para bolo de até 20cm.
+                  {isJa
+                    ? "*お名前＋年齢＋ご希望テーマ（直径20cmまでのケーキ対応）。"
+                    : "*Nome + idade + tema para bolo de até 20cm."}
                 </p>
               </div>
             </div>
@@ -89,12 +130,16 @@ const {
           <!-- CTAs de Ação -->
           <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <a
-              href={squareCheckoutUrl}
+              href={resolvedSquareUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-brand-brown text-paper-warm text-base font-semibold hover:bg-brand-darkBrown hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-md group"
             >
-              <span>Quero 15% OFF + Topo Grátis • Assinar por ¥500/mês</span>
+              <span>
+                {isJa
+                  ? "15% OFF＋無料トッパー付きで入会する • ¥500/月"
+                  : "Quero 15% OFF + Topo Grátis • Assinar por ¥500/mês"}
+              </span>
               <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
               </svg>
@@ -104,22 +149,26 @@ const {
               href="#catalogo"
               class="inline-flex items-center justify-center px-6 py-4 rounded-full border border-brand-brown/25 text-brand-brown text-sm font-semibold hover:bg-paper-warm transition-colors"
             >
-              Ver Peças do Catálogo
+              {isJa ? "カタログを見る" : "Ver Peças do Catálogo"}
             </a>
 
             <a
-              href="/clube/portal"
+              href={portalUrl}
               class="inline-flex items-center justify-center px-5 py-4 rounded-full bg-pastel-rose/80 text-brand-brown text-sm font-semibold hover:bg-white border border-brand-rose/40 transition-colors"
             >
-              Portal do Membro VIP
+              {isJa ? "会員VIPページ" : "Portal do Membro VIP"}
             </a>
           </div>
 
           <div class="flex items-center gap-2 text-xs text-brand-softBrown/80 pt-1">
-            <svg class="w-4 h-4 text-brand-terracotta" fill="currentColor" viewBox="0 0 20 20">
+            <svg class="w-4 h-4 text-brand-terracotta shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/>
             </svg>
-            <span>Assinatura mensal recorrente processada com segurança via Square Japão.</span>
+            <span>
+              {isJa
+                ? "月額¥500のサブスクリプションは、いつでも安全にご変更・ご解約いただけます。"
+                : "Assinatura mensal recorrente processada com segurança via Square Japão."}
+            </span>
           </div>
 
         </div>
@@ -127,67 +176,85 @@ const {
         <!-- Box de Preço & Resumo de Alto Impacto -->
         <div class="lg:col-span-5">
           <div class="relative bg-gradient-to-br from-paper-warm to-white p-7 sm:p-9 rounded-2xl border-2 border-brand-rose/40 shadow-sm space-y-6">
-            
+
             <div class="absolute -top-3.5 right-6 bg-brand-terracotta text-white text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full shadow-sm">
-              Mais Popular
+              {isJa ? "一番人気" : "Mais Popular"}
             </div>
 
             <div class="space-y-1">
-              <span class="text-xs uppercase tracking-widest text-brand-softBrown font-semibold">Assinatura Mensal</span>
+              <span class="text-xs uppercase tracking-widest text-brand-softBrown font-semibold">
+                {isJa ? "月額メンバーシップ" : "Assinatura Mensal"}
+              </span>
               <div class="flex items-baseline gap-2">
                 <span class="font-serif text-5xl font-extrabold text-brand-brown">¥500</span>
-                <span class="text-brand-softBrown text-sm font-medium">/ mês</span>
+                <span class="text-brand-softBrown text-sm font-medium">{isJa ? "/ 月" : "/ mês"}</span>
               </div>
               <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-terracotta bg-pastel-peach px-2.5 py-1 rounded-lg border border-brand-rose/40 mt-1">
                 <span class="w-4 h-4 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-black text-[10px]">+</span>
-                <span>15% OFF em Tudo + 1 Topo Grátis</span>
+                <span>{isJa ? "全品15% OFF ＋ トッパー1点無料" : "15% OFF em Tudo + 1 Topo Grátis"}</span>
               </div>
-              <p class="text-xs text-brand-softBrown italic">Menos de ¥17 por dia. Se paga com o desconto no primeiro pedido.</p>
+              <p class="text-xs text-brand-softBrown italic">
+                {isJa
+                  ? "1日あたり約17円。初回のご注文だけで会費以上の割引になります。"
+                  : "Menos de ¥17 por dia. Se paga com o desconto no primeiro pedido."}
+              </p>
             </div>
 
             <hr class="border-brand-brown/10" />
 
             <!-- Simulação de Economia -->
             <div class="bg-pastel-peach/50 rounded-xl p-4 border border-brand-rose/20 space-y-2">
-              <p class="text-xs font-bold text-brand-brown uppercase tracking-wider">Como funciona na prática:</p>
+              <p class="text-xs font-bold text-brand-brown uppercase tracking-wider">
+                {isJa ? "ご利用イメージ：" : "Como funciona na prática:"}
+              </p>
               <div class="text-xs text-brand-softBrown space-y-1.5 leading-relaxed">
                 <div class="flex justify-between">
-                  <span>1. Você assina o Clube:</span>
-                  <span class="font-bold text-brand-brown">¥500/mês</span>
+                  <span>{isJa ? "1. クラブに入会：" : "1. Você assina o Clube:"}</span>
+                  <span class="font-bold text-brand-brown">{isJa ? "¥500/月" : "¥500/mês"}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span>2. Pede um Topo + Lembrancinhas:</span>
+                  <span>{isJa ? "2. トッパー＋ギフト箱を注文：" : "2. Pede um Topo + Lembrancinhas:"}</span>
                   <span class="font-bold text-brand-terracotta">-15% OFF</span>
                 </div>
                 <div class="flex justify-between border-t border-brand-brown/10 pt-1 font-semibold text-brand-brown">
-                  <span>Economia direta estimada:</span>
-                  <span class="text-green-700">¥1.200 ~ ¥3.000+</span>
+                  <span>{isJa ? "初回の割引メリット（目安）：" : "Economia direta estimada:"}</span>
+                  <span class="text-green-700">{isJa ? "¥1,200 〜 ¥3,000+" : "¥1.200 ~ ¥3.000+"}</span>
                 </div>
                 <div class="flex justify-between items-center border-t border-brand-brown/10 pt-1.5 text-xs text-brand-brown">
-                  <span>3. A cada 12 meses:</span>
-                  <span class="font-bold text-brand-terracotta">1 Topo de Bolo Grátis 🎂</span>
+                  <span>{isJa ? "3. 12ヶ月継続ごとに：" : "3. A cada 12 meses:"}</span>
+                  <span class="font-bold text-brand-terracotta">
+                    {isJa ? "ケーキトッパー1点無料 🎂" : "1 Topo de Bolo Grátis 🎂"}
+                  </span>
                 </div>
                 <div class="text-[10px] text-brand-softBrown/70 italic text-right">
-                  *Nome + idade + tema para bolo de até 20cm.
+                  {isJa
+                    ? "*お名前＋年齢＋テーマ（直径20cmまでのケーキ対応）。"
+                    : "*Nome + idade + tema para bolo de até 20cm."}
                 </div>
               </div>
             </div>
 
             <a
-              href={squareCheckoutUrl}
+              href={resolvedSquareUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="w-full text-center block py-3.5 px-4 rounded-xl bg-brand-terracotta text-white font-semibold text-sm hover:bg-[#B36C5B] transition-colors shadow"
             >
-              Ativar Desconto do Clube na Square Japão
+              {isJa
+                ? "Mania da Arte クラブの割引を有効にする"
+                : "Ativar Desconto do Clube Mania da Arte"}
             </a>
 
             <div class="text-center space-y-1">
               <span class="text-[11px] text-brand-softBrown/70 block">
-                Cancelamento sem burocracia a qualquer momento.
+                {isJa
+                  ? "面倒な手続きなしで、いつでも解約可能です。"
+                  : "Cancelamento sem burocracia a qualquer momento."}
               </span>
-              <a href="/clube/portal" class="text-xs text-brand-brown hover:text-brand-terracotta underline font-semibold inline-block">
-                Já é membro? Acesse o Portal VIP →
+              <a href={portalUrl} class="text-xs text-brand-brown hover:text-brand-terracotta underline font-semibold inline-block">
+                {isJa
+                  ? "すでに会員の方はこちら：会員VIPページへ →"
+                  : "Já é membro? Acesse o Portal VIP →"}
               </a>
             </div>
 

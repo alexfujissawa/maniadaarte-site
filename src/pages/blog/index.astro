@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
+import { SITE_CONFIG } from "../../config/site";
 
 // Filtra rascunhos para produção
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
@@ -31,8 +32,11 @@ function formatarData(data: Date) {
 <Layout
   title="Blog & Dicas Criativas | Mania da Arte Japão"
   description="Dicas de organização, rotina, festas de aniversário e papelaria afetiva para quem mora no Japão. Conteúdo exclusivo da Equipe Mania da Arte."
+  canonicalPath="/blog"
+  alternatePtPath="/blog"
+  alternateJaPath="/jp/blog"
 >
-  <Header />
+  <Header alternateUrl="/jp/blog" />
 
   <main class="py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
     
@@ -169,7 +173,7 @@ function formatarData(data: Date) {
         </p>
       </div>
       <a
-        href="https://square.link/u/r7G7mVJC"
+        href={SITE_CONFIG.pt.squareClubUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="shrink-0 px-8 py-4 rounded-full bg-brand-brown text-paper-warm font-semibold text-sm hover:bg-brand-darkBrown transition-transform hover:scale-105 shadow"
@@ -180,7 +184,7 @@ function formatarData(data: Date) {
 
   </main>
 
-  <Footer />
+  <Footer alternateUrl="/jp/blog" />
 </Layout>
 
 <script>

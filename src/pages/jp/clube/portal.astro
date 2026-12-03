@@ -1,0 +1,453 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import { SITE_CONFIG, buildContactUrl } from "../../../config/site";
+
+const lineVipUrl = buildContactUrl(
+  "ja",
+  "こんにちは！Mania da Arte クラブ会員です。15% OFF＆優先制作でオーダー制作をお願いしたいです！"
+);
+const lineKeyUrl = buildContactUrl(
+  "ja",
+  "こんにちは！Mania da Arte クラブに入会済みです。会員VIPページ用のアクセスキーを教えていただけますでしょうか。"
+);
+const squareManageUrl = SITE_CONFIG.ja.squareClubUrl;
+const squareCheckoutUrl = SITE_CONFIG.ja.squareClubUrl;
+---
+
+<Layout
+  locale="ja"
+  title="会員VIPページ | Mania da Arte クラブ"
+  description="Mania da Arte クラブ会員様限定のデジタル会員証（15% OFFクーポン）、公式LINE優先窓口、毎月の無料ダウンロード特典ページ。"
+  canonicalPath="/jp/clube/portal"
+  alternatePtPath="/clube/portal"
+  alternateJaPath="/jp/clube/portal"
+>
+  <Header locale="ja" alternateUrl="/clube/portal" />
+
+  <main class="flex-grow flex flex-col justify-center py-6 sm:py-10 md:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-h-[calc(100vh-240px)]">
+
+    <!-- アクセス認証ゲート -->
+    <div id="gate-container" class="w-full max-w-md mx-auto my-auto py-1">
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-brand-rose/40 shadow-paper space-y-4 sm:space-y-5 text-center">
+
+        <div class="w-14 h-14 rounded-2xl bg-pastel-rose/80 border border-brand-rose/40 text-brand-terracotta mx-auto flex items-center justify-center text-2xl shadow-xs">
+          🔒
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-rose border border-brand-rose/40 text-brand-brown text-xs font-semibold">
+            <span>✨</span>
+            <span>クラブ会員様限定エリア</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
+            会員VIPページ
+          </h1>
+          <p class="text-xs sm:text-sm text-brand-softBrown leading-relaxed">
+            デジタル会員証・15% OFFクーポン・毎月のダウンロード特典は、Mania da Arte クラブ会員様限定でご利用いただけます。
+          </p>
+        </div>
+
+        <!-- アクセスキー入力フォーム -->
+        <form id="member-key-form" class="space-y-3 pt-1 text-left">
+          <label for="member-key-input" class="block text-xs font-bold uppercase tracking-wider text-brand-brown">
+            会員アクセスキーをご入力ください：
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="member-key-input"
+              name="member_key"
+              autocomplete="off"
+              required
+              placeholder="アクセスキーを入力"
+              class="w-full px-4 py-3 rounded-2xl border border-brand-brown/20 bg-paper-warm/50 text-brand-brown text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose/60 focus:bg-white transition-all uppercase tracking-wider font-mono placeholder:normal-case placeholder:font-sans"
+            />
+          </div>
+
+          <p id="member-key-error" class="hidden text-xs text-red-600 font-medium pt-0.5">
+            ⚠️ アクセスキーが正しくありません。ご不明な場合は下のリンクよりお問い合わせください。
+          </p>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-full bg-brand-brown text-paper-warm font-semibold text-xs sm:text-sm hover:bg-brand-darkBrown transition-all duration-200 shadow-sm hover:shadow active:scale-[0.99] whitespace-nowrap"
+          >
+            デジタル会員証を開く
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-brand-brown/10 space-y-2.5 text-xs text-brand-softBrown">
+          <div class="p-3.5 rounded-2xl bg-paper-warm/70 border border-brand-brown/10 space-y-1 text-left">
+            <p class="font-bold text-brand-brown text-xs">まだクラブに入会されていませんか？</p>
+            <p class="text-[11px] leading-relaxed text-brand-softBrown">月額¥500で全商品いつでも15% OFF＋12ヶ月継続ごとにオーダーケーキトッパー1点無料プレゼント。</p>
+            <a
+              href={squareCheckoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block mt-0.5 font-semibold text-brand-terracotta hover:underline text-xs"
+            >
+              クラブに入会する（¥500/月） →
+            </a>
+          </div>
+
+          <div class="text-center pt-0.5">
+            <a
+              href={lineKeyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs text-brand-softBrown hover:text-brand-brown underline"
+            >
+              すでに入会済みでキーをお持ちでない方：公式LINEへ問い合わせる
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 認証後に表示されるVIPコンテンツ -->
+    <div id="portal-content" class="hidden" style="display: none;">
+
+      <!-- 認証済みステータスバー -->
+      <div class="flex items-center justify-between pb-6 mb-8 border-b border-brand-brown/10 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+          <span class="text-brand-brown font-semibold">会員認証済み</span>
+        </div>
+        <button
+          id="member-logout-btn"
+          type="button"
+          class="text-brand-softBrown hover:text-brand-terracotta font-medium underline cursor-pointer"
+        >
+          ロックする / ログアウト
+        </button>
+      </div>
+
+      <!-- ウェルカムヘッダー -->
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-rose border border-brand-rose/40 text-brand-brown text-xs font-semibold">
+          <span class="text-brand-terracotta">✨</span>
+          <span>会員様限定ポータル</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-brown">
+          Mania da Arte クラブ会員ページ
+        </h1>
+        <p class="text-base text-brand-softBrown leading-relaxed">
+          ご入会ありがとうございます！限定割引クーポンや毎月の無料ダウンロード特典、会員様優先LINE窓口をご活用ください。
+        </p>
+      </div>
+
+      <!-- デジタル会員証カード -->
+      <div class="mb-14">
+        <div class="relative max-w-md mx-auto bg-gradient-to-br from-paper via-white to-pastel-rose/40 rounded-3xl p-6 sm:p-8 border-2 border-brand-rose/50 shadow-paper hover:shadow-paper-hover transition-all duration-300">
+
+          <div class="flex items-center justify-between pb-4 border-b border-brand-brown/10">
+            <div class="flex items-center gap-2.5">
+              <span class="font-serif text-lg font-bold text-brand-brown">Mania da Arte</span>
+              <span class="text-[10px] uppercase font-bold tracking-widest bg-brand-brown text-paper-warm px-2 py-0.5 rounded-full">
+                VIP
+              </span>
+            </div>
+            <span class="flex h-3 w-3 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            </span>
+          </div>
+
+          <div class="py-6 space-y-4">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-brand-softBrown font-semibold block">公式メンバー：</span>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="member-name-display" class="font-serif text-2xl font-bold text-brand-brown">
+                  特別会員様
+                </span>
+                <button
+                  id="edit-name-btn"
+                  type="button"
+                  class="text-xs text-brand-terracotta hover:underline font-medium"
+                  title="会員証のお名前を変更"
+                >
+                  (お名前を変更)
+                </button>
+              </div>
+            </div>
+
+            <!-- クーポン表示 -->
+            <div class="p-3.5 rounded-2xl bg-pastel-peach/60 border border-brand-rose/30 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-brand-softBrown block">会員様限定割引：</span>
+                <span class="font-serif text-xl font-extrabold text-brand-brown">全品 15% OFF</span>
+              </div>
+              <span class="text-xs bg-white text-brand-brown font-bold px-3 py-1.5 rounded-xl shadow-sm border border-brand-brown/10">
+                CLUBE15
+              </span>
+            </div>
+
+            <!-- 年間特典 -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-pastel-mint/60 via-white to-pastel-peach/50 border border-brand-rose/40 flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs mt-0.5">+</span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-brand-brown">
+                  <span>🎂</span>
+                  <span>年間特典：12ヶ月継続ごとにケーキトッパー1点無料！</span>
+                </div>
+                <p class="text-[10px] text-brand-softBrown/80 italic">
+                  *お名前＋年齢＋ご希望テーマ（直径20cmまでのケーキ対応）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-brand-brown/10 flex items-center justify-between text-xs text-brand-softBrown">
+            <span>有効なメンバーシップ（¥500/月）</span>
+            <span class="text-[10px] font-mono">ID: JP-CLUBE-2026</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 会員向けクイックアクション -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+
+        <!-- Card 1: 優先LINE窓口 -->
+        <div class="bg-white rounded-3xl p-6 border border-brand-brown/10 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-pastel-mint flex items-center justify-center text-xl">
+              💬
+            </div>
+            <h3 class="font-serif text-xl font-bold text-brand-brown">
+              優先サポート窓口
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-softBrown leading-relaxed">
+              会員様優先でご案内いたします。こちらからご連絡いただくと15% OFFがスムーズに適用されます。
+            </p>
+          </div>
+          <a
+            href={lineVipUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full text-center py-3 rounded-full bg-brand-brown text-paper-warm font-semibold text-xs sm:text-sm hover:bg-brand-darkBrown transition-colors shadow"
+          >
+            会員専用LINEで注文する
+          </a>
+        </div>
+
+        <!-- Card 2: 毎月の限定特典 -->
+        <div class="bg-white rounded-3xl p-6 border border-brand-brown/10 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-pastel-peach flex items-center justify-center text-xl">
+              🎁
+            </div>
+            <h3 class="font-serif text-xl font-bold text-brand-brown">
+              今月の限定デジタル特典
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-softBrown leading-relaxed">
+              会員様限定で配布中の印刷用データ（週間プランナー、日本の祝日入りカレンダー等）をご案内します。
+            </p>
+          </div>
+          <a
+            href="#mimos"
+            class="w-full text-center py-3 rounded-full border border-brand-brown/25 text-brand-brown font-semibold text-xs sm:text-sm hover:bg-paper-warm transition-colors"
+          >
+            配布中の特典を見る ↓
+          </a>
+        </div>
+
+        <!-- Card 3: プラン管理 -->
+        <div class="bg-white rounded-3xl p-6 border border-brand-brown/10 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-pastel-lavender flex items-center justify-center text-xl">
+              💳
+            </div>
+            <h3 class="font-serif text-xl font-bold text-brand-brown">
+              ご登録プランの管理
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-softBrown leading-relaxed">
+              お支払い用カードの変更、領収書の確認、サブスクリプションの一時停止・解約をいつでもお手続きいただけます。
+            </p>
+          </div>
+          <a
+            href={squareManageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full text-center py-3 rounded-full bg-paper-warm text-brand-brown border border-brand-brown/20 font-semibold text-xs sm:text-sm hover:bg-white transition-colors"
+          >
+            登録管理ページを開く
+          </a>
+        </div>
+
+      </div>
+
+      <!-- 毎月の印刷用ダウンロード特典 -->
+      <div id="mimos" class="scroll-mt-24 p-8 sm:p-10 rounded-3xl bg-white border border-brand-brown/10 shadow-paper space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-brown/10">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-brand-softBrown font-bold">会員限定無料データ</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
+              メンバー限定ダウンロード特典
+            </h2>
+          </div>
+          <span class="text-xs text-brand-softBrown bg-paper-warm px-3 py-1.5 rounded-full border border-brand-brown/10 self-start sm:self-auto">
+            毎月更新
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div class="p-5 rounded-2xl bg-paper-warm/70 border border-brand-brown/10 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] uppercase font-bold text-brand-terracotta">印刷用PDF（A4）</span>
+              <h4 class="font-serif font-bold text-brand-brown text-base">ウィークリー・プランナーシート</h4>
+              <p class="text-xs text-brand-softBrown">シフト管理やおうち時間の予定整理にぴったりです。</p>
+            </div>
+            <a
+              href={lineVipUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 px-4 py-2 rounded-full bg-brand-brown text-white text-xs font-semibold hover:bg-brand-darkBrown transition-colors"
+            >
+              PDFを受け取る
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-paper-warm/70 border border-brand-brown/10 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] uppercase font-bold text-brand-terracotta">壁紙＆プリント用</span>
+              <h4 class="font-serif font-bold text-brand-brown text-base">日本の祝日入りオリジナルカレンダー</h4>
+              <p class="text-xs text-brand-softBrown">学校行事やお休みの予定を書き込みやすいデザインです。</p>
+            </div>
+            <a
+              href={lineVipUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 px-4 py-2 rounded-full bg-brand-brown text-white text-xs font-semibold hover:bg-brand-darkBrown transition-colors"
+            >
+              データを受け取る
+            </a>
+          </div>
+
+        </div>
+
+        <div class="text-center pt-2">
+          <p class="text-xs text-brand-softBrown italic">
+            💡 高解像度データはご希望に合わせて公式LINEにて追加費用なしでお送りしております。
+          </p>
+        </div>
+      </div>
+
+      <!-- よくあるご質問 -->
+      <div class="mt-16 space-y-4 max-w-2xl mx-auto">
+        <h3 class="font-serif text-xl font-bold text-brand-brown text-center mb-6">
+          クラブ会員様からのよくあるご質問
+        </h3>
+        <div class="p-4 rounded-2xl bg-white border border-brand-brown/10 space-y-1.5">
+          <h4 class="font-semibold text-sm text-brand-brown">注文時に15% OFFはどのように使いますか？</h4>
+          <p class="text-xs text-brand-softBrown leading-relaxed">
+            カタログ内の相談ボタンまたは上の「会員専用LINEで注文する」からお送りください。お見積りの際にお名前またはクーポンコード「CLUBE15」をお伝えいただくと即時15% OFFが適用されます。
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-brand-brown/10 space-y-1.5">
+          <h4 class="font-semibold text-sm text-brand-brown">12ヶ月継続のケーキトッパー無料特典とは？</h4>
+          <p class="text-xs text-brand-softBrown leading-relaxed">
+            クラブを12ヶ月継続いただくごとに、オーダーメイドのケーキトッパーを1点無料でお作りいたします！お祝いの10日前までに公式LINEよりテーマ・お名前・年齢をお知らせください。
+          </p>
+          <p class="text-[11px] text-brand-softBrown/80 italic">
+            *お名前＋年齢＋ご希望テーマ（直径20cmまでのケーキ対応）。
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-brand-brown/10 space-y-1.5">
+          <h4 class="font-semibold text-sm text-brand-brown">解約やクレジットカードの変更はいつでもできますか？</h4>
+          <p class="text-xs text-brand-softBrown leading-relaxed">
+            はい、いつでもご自由に手続き可能です。入会時の確認メール内リンク、または上の「登録管理ページを開く」ボタンよりお支払い情報の更新や解約をすぐに行えます。
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <Footer locale="ja" alternateUrl="/clube/portal" />
+</Layout>
+
+<script>
+  const VALID_KEYS = ['MANIAVIP', 'CLUBE2026', 'VIP2026', 'MANIADAARTE'];
+  const AUTH_STORAGE_KEY = 'maniadaarte_member_authenticated';
+
+  const gateContainer = document.getElementById('gate-container');
+  const portalContent = document.getElementById('portal-content');
+  const keyForm = document.getElementById('member-key-form');
+  const keyInput = document.getElementById('member-key-input') as HTMLInputElement | null;
+  const keyError = document.getElementById('member-key-error');
+  const logoutBtn = document.getElementById('member-logout-btn');
+
+  function renderAuthState() {
+    const isAuth = localStorage.getItem(AUTH_STORAGE_KEY) === 'true';
+    if (isAuth) {
+      if (gateContainer) {
+        gateContainer.classList.add('hidden');
+        gateContainer.style.display = 'none';
+      }
+      if (portalContent) {
+        portalContent.classList.remove('hidden');
+        portalContent.style.display = 'block';
+      }
+    } else {
+      if (gateContainer) {
+        gateContainer.classList.remove('hidden');
+        gateContainer.style.display = 'block';
+      }
+      if (portalContent) {
+        portalContent.classList.add('hidden');
+        portalContent.style.display = 'none';
+      }
+    }
+  }
+
+  renderAuthState();
+
+  keyForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = (keyInput?.value || '').trim().toUpperCase();
+    if (VALID_KEYS.includes(val)) {
+      localStorage.setItem(AUTH_STORAGE_KEY, 'true');
+      keyError?.classList.add('hidden');
+      renderAuthState();
+    } else {
+      keyError?.classList.remove('hidden');
+      if (keyInput) {
+        keyInput.focus();
+        keyInput.select();
+      }
+    }
+  });
+
+  logoutBtn?.addEventListener('click', () => {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    renderAuthState();
+  });
+
+  const nameDisplay = document.getElementById('member-name-display');
+  const editBtn = document.getElementById('edit-name-btn');
+
+  const savedName = localStorage.getItem('maniadaarte_member_name');
+  if (savedName && nameDisplay) {
+    nameDisplay.textContent = savedName;
+  }
+
+  editBtn?.addEventListener('click', () => {
+    const newName = prompt(
+      'デジタル会員証に表示するお名前をご入力ください：',
+      nameDisplay?.textContent || ''
+    );
+    if (newName && newName.trim() !== '') {
+      const cleanName = newName.trim();
+      localStorage.setItem('maniadaarte_member_name', cleanName);
+      if (nameDisplay) {
+        nameDisplay.textContent = cleanName;
+      }
+    }
+  });
+</script>

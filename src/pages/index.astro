@@ -5,17 +5,21 @@ import ClubBanner from "../components/ClubBanner.astro";
 import ProductGrid from "../components/ProductGrid.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import Footer from "../components/Footer.astro";
+import { SITE_CONFIG } from "../config/site";
 ---
 
 <Layout
   title="Mania da Arte | Papelaria Personalizada no Japão"
   description="Papelaria afetiva, agendas, topos de bolo e lembrancinhas no Japão. Entre no Clube por ¥500/mês e garanta 15% OFF em pedidos no WhatsApp."
+  canonicalPath="/"
+  alternatePtPath="/"
+  alternateJaPath="/jp"
 >
-  <Header />
+  <Header alternateUrl="/jp" />
 
   <main class="flex-grow">
     <!-- Destaque Principal: Seção Hero/Banner Clube Mania da Arte -->
-    <ClubBanner squareCheckoutUrl="https://square.link/u/r7G7mVJC" />
+    <ClubBanner squareCheckoutUrl={SITE_CONFIG.pt.squareClubUrl} />
 
     <!-- Catálogo de Produtos Vitrine -->
     <ProductGrid />
@@ -24,5 +28,5 @@ import Footer from "../components/Footer.astro";
     <HowItWorks />
   </main>
 
-  <Footer />
+  <Footer alternateUrl="/jp" />
 </Layout>

@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
+import { SITE_CONFIG } from "../../config/site";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -38,13 +39,21 @@ const whatsappMsg = encodeURIComponent(
   `Olá! Li o artigo "${post.data.titulo}" no blog da Mania da Arte e gostaria de encomendar uma peça!`
 );
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
+
+const jpPosts = await getCollection("blog-jp");
+const jpPost = jpPosts.find((item) => item.data.ptSlug === post.slug);
+const canonicalPath = `/blog/${post.slug}`;
+const alternateJaPath = jpPost ? `/jp/blog/${jpPost.slug}` : "/jp/blog";
 ---
 
 <Layout
   title={`${post.data.titulo} | Blog Mania da Arte`}
   description={post.data.descricao}
+  canonicalPath={canonicalPath}
+  alternatePtPath={canonicalPath}
+  alternateJaPath={alternateJaPath}
 >
-  <Header />
+  <Header alternateUrl={alternateJaPath} />
 
   <main class="py-10 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
     
@@ -120,7 +129,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
             <span>Pedir no WhatsApp (+81 70-2297-3498)</span>
           </a>
           <a
-            href="https://square.link/u/r7G7mVJC"
+            href={SITE_CONFIG.pt.squareClubUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-brand-brown/30 text-brand-brown font-semibold text-sm hover:bg-white transition-colors"
@@ -155,7 +164,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
     </article>
   </main>
 
-  <Footer />
+  <Footer alternateUrl={alternateJaPath} />
 </Layout>
 
 <style is:global>

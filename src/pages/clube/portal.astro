@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { SITE_CONFIG } from "../../config/site";
 
 const whatsappNumber = "817084150288";
 const whatsappVipMsg = encodeURIComponent(
@@ -12,15 +13,18 @@ const whatsappKeyRequestMsg = encodeURIComponent(
 );
 const whatsappVipUrl = `https://wa.me/${whatsappNumber}?text=${whatsappVipMsg}`;
 const whatsappKeyUrl = `https://wa.me/${whatsappNumber}?text=${whatsappKeyRequestMsg}`;
-const squareManageUrl = "https://square.link/u/r7G7mVJC"; // Link da Square Japão para gerenciar assinatura
-const squareCheckoutUrl = "https://square.link/u/r7G7mVJC";
+const squareManageUrl = SITE_CONFIG.pt.squareClubUrl;
+const squareCheckoutUrl = SITE_CONFIG.pt.squareClubUrl;
 ---
 
 <Layout
   title="Portal do Membro | Clube Mania da Arte Japão"
   description="Área exclusiva dos assinantes do Clube Mania da Arte. Acesse sua carteirinha digital com 15% OFF, atendimento prioritário no WhatsApp e mimos do mês para imprimir."
+  canonicalPath="/clube/portal"
+  alternatePtPath="/clube/portal"
+  alternateJaPath="/jp/clube/portal"
 >
-  <Header />
+  <Header alternateUrl="/jp/clube/portal" />
 
   <main class="flex-grow flex flex-col justify-center py-6 sm:py-10 md:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-h-[calc(100vh-240px)]">
 
@@ -368,7 +372,7 @@ const squareCheckoutUrl = "https://square.link/u/r7G7mVJC";
 
   </main>
 
-  <Footer />
+  <Footer alternateUrl="/jp/clube/portal" />
 </Layout>
 
 <script>

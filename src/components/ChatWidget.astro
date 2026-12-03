@@ -1,5 +1,161 @@
 ---
-const whatsappNumber = "817084150288";
+import { SITE_CONFIG, type Locale } from "../config/site";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt" } = Astro.props;
+const isJa = locale === "ja";
+
+const chatConfig = isJa
+  ? {
+      locale: "ja" as const,
+      whatsappNumber: "",
+      lineUrl: SITE_CONFIG.ja.lineUrl,
+      lineOaId: SITE_CONFIG.ja.lineOaId,
+      categories: [
+        {
+          label: "📓 ノート・手帳・ギフト（名入れノート、手帳、セット）",
+          value: "ノート・手帳・ギフト",
+          scopePrompt:
+            "素敵な選択ですね！ご希望の<strong>サイズ</strong>（例：A5、A6、B5など）や<strong>中紙の仕様</strong>（横罫、ドット方眼、手帳・プランナー）はお決まりですか？プレゼント用かどうかもぜひ教えてください。",
+          placeholder: "例：プレゼント用の日付入りA5手帳...",
+        },
+        {
+          label: "🎉 パーティー紙小物（ケーキトッパー、ギフト箱、セット）",
+          value: "パーティー紙小物",
+          scopePrompt:
+            "ワクワクしますね！ご希望の<strong>アイテム</strong>（例：ケーキトッパー、ギフト箱、タグ等）と、おおよその<strong>数量・ゲスト人数</strong>を教えてください。",
+          placeholder: "例：ケーキトッパー1点＋ギフト箱25個...",
+        },
+        {
+          label: "💼 店舗・ビジネス用（名刺、ショップカード、ロゴシール）",
+          value: "店舗・ビジネス用",
+          scopePrompt:
+            "ありがとうございます！制作をご希望の<strong>アイテム</strong>と<strong>部数</strong>（例：50枚、100枚、300枚）を教えてください。高画質のロゴデータはお持ちですか？",
+          placeholder: "例：名刺100枚＋ロゴシール100枚、ロゴあり...",
+        },
+        {
+          label: "✨ サイトやInstagramで見たデザインから選びたい",
+          value: "掲載デザインから相談",
+          scopePrompt:
+            "ありがとうございます！気になった<strong>商品名</strong>やデザインの特徴、変更したい点などがございましたら教えてください。",
+          placeholder: "例：フラワー3Dトッパーの名前変更...",
+        },
+      ],
+      strings: {
+        defaultPlaceholder: "メッセージを入力してください...",
+        welcome: "こんにちは！<strong>Mania da Arte</strong> へようこそ ✨",
+        askName:
+          "ご希望に合わせたお見積りのため、まずは<strong>お名前</strong>を教えていただけますか？",
+        namePlaceholder: "お名前をご入力ください...",
+        askCategory:
+          "<strong>{name}</strong>様、はじめまして！本日はどのようなオリジナル制作をご検討中ですか？",
+        askDetails:
+          "どのようなイメージ・デザインをお考えですか？<strong>テーマ、ご希望のカラー、入れたいお名前やメッセージ</strong>などをお知らせください。<em>（参考画像やロゴデータは、このあと公式LINEトーク画面で直接お送りいただけます！）</em>",
+        detailsPlaceholder: "例：パステルカラーの花柄、Yui 1st Birthday...",
+        askDeadline:
+          "ご希望の<strong>納期・お受け取り日</strong>はいつ頃でしょうか？制作スケジュールの空き状況を確認いたします。",
+        deadlinePlaceholder: "例：12月15日まで、または約3週間後...",
+        askPostal:
+          "送料とお届け日数の目安をお伝えするため、お届け先の<strong>郵便番号（〒）と都道府県・市区町村</strong>をお知らせください。",
+        postalPlaceholder: "例：〒431-0431 静岡県湖西市",
+        doneMessage:
+          "<strong>{name}</strong>様、ご入力ありがとうございます！✨ 下のボタンから入力内容をコピーして、公式LINEへそのままお送りください。",
+        summaryTitle: "お見積りご依頼内容",
+        labelName: "お名前：",
+        labelCategory: "カテゴリー：",
+        labelScope: "ご希望内容：",
+        labelDetails: "デザイン詳細：",
+        labelDeadline: "ご希望納期：",
+        labelPostal: "お届け先：",
+        msgHeader: "こんにちは！Mania da Arteのサイトからお問い合わせします ✨",
+        msgName: "【お名前】",
+        msgCategory: "【カテゴリー】",
+        msgScope: "【ご希望内容】",
+        msgDetails: "【デザイン詳細】",
+        msgDeadline: "【ご希望納期】",
+        msgPostal: "【お届け先】",
+        copyToast: "✓ 内容をコピーしました！公式LINEに貼り付けてお送りください",
+        lineSendBtn: "内容をコピーして公式LINEで送る",
+        copyAgainBtn: "内容をもう一度コピーする",
+        restartBtn: "最初から入力し直す",
+      },
+    }
+  : {
+      locale: "pt" as const,
+      whatsappNumber: SITE_CONFIG.pt.whatsappNumber,
+      lineUrl: "",
+      lineOaId: "",
+      categories: [
+        {
+          label: "📓 Encadernação & Presentes (cadernos, agendas, kits)",
+          value: "Encadernação & Presentes",
+          scopePrompt:
+            "Ótima escolha! Você já tem preferência de <strong>tamanho</strong> (ex.: A5, A6 ou colegial) e <strong>tipo de miolo</strong> (pautado, pontilhado, planner ou agenda)? Se for para presente, me conta também!",
+          placeholder: "Ex.: Agenda A5 datada para presente...",
+        },
+        {
+          label: "🎉 Papelaria para Festas (topos, lembrancinhas, kits)",
+          value: "Papelaria para Festas",
+          scopePrompt:
+            "Que legal! Quais itens você pretende incluir (ex.: topo de bolo, caixinhas, tags) e qual a <strong>quantidade aproximada</strong> de peças ou convidados?",
+          placeholder: "Ex.: 1 topo de bolo + 25 caixinhas...",
+        },
+        {
+          label: "💼 Papelaria Corporativa (cartões, tags, adesivos)",
+          value: "Papelaria Corporativa",
+          scopePrompt:
+            "Excelente! Quais materiais a sua marca precisa agora e qual a <strong>quantidade estimada</strong> por item (ex.: 50, 100, 300 unidades)? Você já possui o logotipo em alta resolução?",
+          placeholder: "Ex.: 100 cartões + 100 adesivos, tenho logo...",
+        },
+        {
+          label: "✨ Vi um modelo pronto no site ou Instagram",
+          value: "Modelo do Site / Instagram",
+          scopePrompt:
+            "Maravilha! Pode me enviar o <strong>nome do produto</strong> ou link do modelo que chamou sua atenção — e me dizer se gostaria de alguma adaptação?",
+          placeholder: "Ex.: Topo de bolo Jardim Encantado, mudar nome...",
+        },
+      ],
+      strings: {
+        defaultPlaceholder: "Digite sua resposta...",
+        welcome: "Olá! Bem-vindo(a) à <strong>Mania da Arte</strong> ✨",
+        askName:
+          "Para prepararmos um orçamento sob medida para você, qual é o seu <strong>nome</strong>?",
+        namePlaceholder: "Seu nome...",
+        askCategory:
+          "Prazer, <strong>{name}</strong>! Qual projeto você gostaria de personalizar com a gente hoje?",
+        askDetails:
+          "Como você imagina o visual desse projeto? Pode me contar o <strong>tema, paleta de cores, nome ou frase</strong> que deseja incluir. <em>(Fotos de referência ou logotipo você poderá enviar direto no WhatsApp logo em seguida!)</em>",
+        detailsPlaceholder: "Ex.: Jardim encantado, tons pastel, Clara 1 ano...",
+        askDeadline:
+          "Para qual <strong>data</strong> você precisa estar com o pedido em mãos? Assim já verificamos a disponibilidade na nossa agenda de produção.",
+        deadlinePlaceholder: "Ex.: 15/12 ou daqui a 3 semanas...",
+        askPostal:
+          "Para já incluirmos o valor e o prazo de envio no Japão, qual o seu <strong>código postal (〒) e província/cidade</strong>? Caso prefira retirada local, é só avisar.",
+        postalPlaceholder: "Ex.: 〒 431-0431 - Kosai-shi, Shizuoka",
+        doneMessage:
+          "Tudo anotado, <strong>{name}</strong>! ✨ Clique abaixo para enviar o resumo do seu projeto direto no nosso WhatsApp e receber sua proposta personalizada.",
+        summaryTitle: "Resumo do seu projeto",
+        labelName: "Nome: ",
+        labelCategory: "Categoria: ",
+        labelScope: "Escopo: ",
+        labelDetails: "Detalhes: ",
+        labelDeadline: "Prazo desejado: ",
+        labelPostal: "Código Postal: ",
+        msgHeader: "Olá, Mania da Arte! ✨ Fiz a solicitação pelo site:",
+        msgName: "*Nome:* ",
+        msgCategory: "*Categoria:* ",
+        msgScope: "*Escopo:* ",
+        msgDetails: "*Detalhes:* ",
+        msgDeadline: "*Prazo desejado:* ",
+        msgPostal: "*Código Postal:* ",
+        copyToast: "",
+        waSendBtn: "Enviar resumo no WhatsApp",
+        restartBtn: "Fazer outra solicitação",
+      },
+    };
 ---
 
 <div id="mania-chat-root" class="fixed bottom-5 right-5 z-[60] font-sans text-[#4A3E40]">
@@ -7,7 +163,7 @@ const whatsappNumber = "817084150288";
   <div
     id="mania-chat-window"
     role="dialog"
-    aria-label="Assistente de Atendimento Mania da Arte"
+    aria-label={isJa ? "Mania da Arte かんたん見積りアシスタント" : "Assistente de Atendimento Mania da Arte"}
     aria-hidden="true"
     class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[390px] max-h-[80vh] flex-col rounded-2xl bg-[#FDFBF7] border border-[#E6DAD1] shadow-float overflow-hidden transition-all duration-200 origin-bottom-right"
   >
@@ -15,9 +171,9 @@ const whatsappNumber = "817084150288";
     <div class="bg-[#4A3E40] text-[#FDFBF7] px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <img
-          src="/images/logo-mania.png"
+          src="/images/logo-mania-icon.png"
           alt="Mania da Arte"
-          class="w-9 h-9 rounded-full object-cover border border-[#FDFBF7]/25 shrink-0 bg-[#FDFBF7]"
+          class="w-9 h-9 rounded-full object-cover border border-[#FDFBF7]/25 shrink-0 bg-[#FDF7E9]"
         />
         <div class="min-w-0">
           <h3 class="font-serif text-base font-bold leading-tight truncate">
@@ -25,7 +181,7 @@ const whatsappNumber = "817084150288";
           </h3>
           <p class="text-[11px] text-[#FDFBF7]/80 flex items-center gap-1.5">
             <span class="inline-block w-2 h-2 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
-            <span>Consultora de Ateliê • Japão</span>
+            <span>{isJa ? "アトリエ専任コンシェルジュ • 日本全国対応" : "Consultora de Ateliê • Japão"}</span>
           </p>
         </div>
       </div>
@@ -34,8 +190,8 @@ const whatsappNumber = "817084150288";
         <button
           id="mania-chat-reset"
           type="button"
-          title="Recomeçar atendimento"
-          aria-label="Recomeçar atendimento"
+          title={isJa ? "最初からやり直す" : "Recomeçar atendimento"}
+          aria-label={isJa ? "最初からやり直す" : "Recomeçar atendimento"}
           class="p-1.5 rounded-lg text-[#FDFBF7]/80 hover:text-[#FDFBF7] hover:bg-white/10 transition-colors"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -46,8 +202,8 @@ const whatsappNumber = "817084150288";
         <button
           id="mania-chat-close"
           type="button"
-          title="Fechar chat"
-          aria-label="Fechar chat"
+          title={isJa ? "チャットを閉じる" : "Fechar chat"}
+          aria-label={isJa ? "チャットを閉じる" : "Fechar chat"}
           class="p-1.5 rounded-lg text-[#FDFBF7]/80 hover:text-[#FDFBF7] hover:bg-white/10 transition-colors"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -82,13 +238,13 @@ const whatsappNumber = "817084150288";
         id="mania-chat-input"
         type="text"
         autocomplete="off"
-        placeholder="Digite sua resposta..."
+        placeholder={chatConfig.strings.defaultPlaceholder}
         class="flex-1 px-3.5 py-2.5 text-sm rounded-xl bg-[#FDFBF7] border border-[#E6DAD1] text-[#4A3E40] placeholder:text-[#6B5E60]/60 focus:outline-none focus:border-[#4A3E40] transition-colors"
       />
       <button
         id="mania-chat-send"
         type="submit"
-        aria-label="Enviar mensagem"
+        aria-label={isJa ? "送信する" : "Enviar mensagem"}
         class="p-2.5 rounded-xl bg-[#4A3E40] text-[#FDFBF7] hover:bg-[#362D2E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,14 +261,14 @@ const whatsappNumber = "817084150288";
     type="button"
     aria-expanded="false"
     aria-controls="mania-chat-window"
-    aria-label="Abrir assistente de orçamento Mania da Arte"
+    aria-label={isJa ? "Mania da Arte かんたん見積りを開く" : "Abrir assistente de orçamento Mania da Arte"}
     class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#4A3E40] text-[#FDFBF7] shadow-float hover:bg-[#362D2E] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 border border-white/10"
   >
     <span class="relative flex h-2.5 w-2.5">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75"></span>
       <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4ADE80]"></span>
     </span>
-    <span class="text-sm font-medium tracking-wide">Orçamento Rápido</span>
+    <span class="text-sm font-medium tracking-wide">{isJa ? "かんたん見積り" : "Orçamento Rápido"}</span>
     <svg id="mania-chat-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
     </svg>
@@ -123,10 +279,18 @@ const whatsappNumber = "817084150288";
   </button>
 </div>
 
-<script is:inline define:vars={{ whatsappNumber }}>
+<script type="application/json" id="mania-chat-config" set:html={JSON.stringify(chatConfig)}></script>
+
+<script is:inline>
   (() => {
     const root = document.getElementById("mania-chat-root");
-    if (!root) return;
+    const cfgEl = document.getElementById("mania-chat-config");
+    if (!root || !cfgEl) return;
+
+    const cfg = JSON.parse(cfgEl.textContent || "{}");
+    const isJa = cfg.locale === "ja";
+    const s = cfg.strings || {};
+    const CATEGORY_OPTIONS = cfg.categories || [];
 
     const chatWindow = document.getElementById("mania-chat-window");
     const toggleBtn = document.getElementById("mania-chat-toggle");
@@ -139,37 +303,6 @@ const whatsappNumber = "817084150288";
     const progressEl = document.getElementById("mania-chat-progress");
     const iconOpen = document.getElementById("mania-chat-icon-open");
     const iconClose = document.getElementById("mania-chat-icon-close");
-
-    const CATEGORY_OPTIONS = [
-      {
-        label: "📓 Encadernação & Presentes (cadernos, agendas, kits)",
-        value: "Encadernação & Presentes",
-        scopePrompt:
-          "Ótima escolha! Você já tem preferência de <strong>tamanho</strong> (ex.: A5, A6 ou colegial) e <strong>tipo de miolo</strong> (pautado, pontilhado, planner ou agenda)? Se for para presente, me conta também!",
-        placeholder: "Ex.: Agenda A5 datada para presente...",
-      },
-      {
-        label: "🎉 Papelaria para Festas (topos, lembrancinhas, kits)",
-        value: "Papelaria para Festas",
-        scopePrompt:
-          "Que legal! Quais itens você pretende incluir (ex.: topo de bolo, caixinhas, tags) e qual a <strong>quantidade aproximada</strong> de peças ou convidados?",
-        placeholder: "Ex.: 1 topo de bolo + 25 caixinhas...",
-      },
-      {
-        label: "💼 Papelaria Corporativa (cartões, tags, adesivos)",
-        value: "Papelaria Corporativa",
-        scopePrompt:
-          "Excelente! Quais materiais a sua marca precisa agora e qual a <strong>quantidade estimada</strong> por item (ex.: 50, 100, 300 unidades)? Você já possui o logotipo em alta resolução?",
-        placeholder: "Ex.: 100 cartões + 100 adesivos, tenho logo...",
-      },
-      {
-        label: "✨ Vi um modelo pronto no site ou Instagram",
-        value: "Modelo do Site / Instagram",
-        scopePrompt:
-          "Maravilha! Pode me enviar o <strong>nome do produto</strong> ou link do modelo que chamou sua atenção — e me dizer se gostaria de alguma adaptação?",
-        placeholder: "Ex.: Topo de bolo Jardim Encantado, mudar nome...",
-      },
-    ];
 
     let isOpen = false;
     let step = 0;
@@ -235,7 +368,7 @@ const whatsappNumber = "817084150288";
       }, 320);
     }
 
-    function setInputMode(enabled, placeholder = "Digite sua resposta...") {
+    function setInputMode(enabled, placeholder = s.defaultPlaceholder || "") {
       if (!formEl || !inputEl) return;
       if (enabled) {
         formEl.classList.remove("hidden");
@@ -275,19 +408,51 @@ const whatsappNumber = "817084150288";
       scrollToBottom();
     }
 
-    function buildWhatsAppUrl() {
-      const msg = [
-        "Olá, Mania da Arte! ✨ Fiz a solicitação pelo site:",
+    function buildSummaryMessage() {
+      return [
+        s.msgHeader,
         "",
-        `*Nome:* ${state.nome}`,
-        `*Categoria:* ${state.categoria}`,
-        `*Escopo:* ${state.escopo}`,
-        `*Detalhes:* ${state.detalhes}`,
-        `*Prazo desejado:* ${state.prazo}`,
-        `*Código Postal:* ${state.cep_japao}`,
+        `${s.msgName}${state.nome}`,
+        `${s.msgCategory}${state.categoria}`,
+        `${s.msgScope}${state.escopo}`,
+        `${s.msgDetails}${state.detalhes}`,
+        `${s.msgDeadline}${state.prazo}`,
+        `${s.msgPostal}${state.cep_japao}`,
       ].join("\n");
+    }
 
-      return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    function buildFinalContactUrl(msg) {
+      if (isJa) {
+        const oaId = (cfg.lineOaId || "").trim();
+        if (oaId) {
+          const normalized = oaId.startsWith("@") ? oaId : `@${oaId}`;
+          return `https://line.me/R/oaMessage/${encodeURIComponent(normalized)}/?${encodeURIComponent(msg)}`;
+        }
+        return cfg.lineUrl;
+      }
+      return `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (_) {
+        return false;
+      }
     }
 
     function showFinalSummary() {
@@ -295,47 +460,99 @@ const whatsappNumber = "817084150288";
       setInputMode(false);
       setProgress(7);
 
-      const waUrl = buildWhatsAppUrl();
+      const summaryMsg = buildSummaryMessage();
+      const contactHref = buildFinalContactUrl(summaryMsg);
 
       const card = document.createElement("div");
       card.className =
         "rounded-2xl bg-[#F4ECE6] border border-[#E6DAD1] p-3.5 text-xs space-y-1.5 text-[#4A3E40]";
       card.innerHTML = `
-        <p class="font-serif font-bold text-sm text-[#4A3E40] mb-1">Resumo do seu projeto</p>
-        <p><strong>Nome:</strong> ${escapeHtml(state.nome)}</p>
-        <p><strong>Categoria:</strong> ${escapeHtml(state.categoria)}</p>
-        <p><strong>Escopo:</strong> ${escapeHtml(state.escopo)}</p>
-        <p><strong>Detalhes:</strong> ${escapeHtml(state.detalhes)}</p>
-        <p><strong>Prazo desejado:</strong> ${escapeHtml(state.prazo)}</p>
-        <p><strong>Código Postal:</strong> ${escapeHtml(state.cep_japao)}</p>
+        <p class="font-serif font-bold text-sm text-[#4A3E40] mb-1">${escapeHtml(s.summaryTitle)}</p>
+        <p><strong>${escapeHtml(s.labelName)}</strong>${escapeHtml(state.nome)}</p>
+        <p><strong>${escapeHtml(s.labelCategory)}</strong>${escapeHtml(state.categoria)}</p>
+        <p><strong>${escapeHtml(s.labelScope)}</strong>${escapeHtml(state.escopo)}</p>
+        <p><strong>${escapeHtml(s.labelDetails)}</strong>${escapeHtml(state.detalhes)}</p>
+        <p><strong>${escapeHtml(s.labelDeadline)}</strong>${escapeHtml(state.prazo)}</p>
+        <p><strong>${escapeHtml(s.labelPostal)}</strong>${escapeHtml(state.cep_japao)}</p>
       `;
       messagesEl.appendChild(card);
 
       optionsEl.classList.remove("hidden");
       optionsEl.classList.add("flex");
 
-      const waBtn = document.createElement("a");
-      waBtn.href = waUrl;
-      waBtn.target = "_blank";
-      waBtn.rel = "noopener noreferrer";
-      waBtn.className =
-        "w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2E7D5B] hover:bg-[#25664A] text-white text-sm font-semibold shadow-sm transition-colors";
-      waBtn.innerHTML = `
-        <span>Enviar resumo no WhatsApp</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-        </svg>
-      `;
+      if (isJa) {
+        const copyToast = document.createElement("p");
+        copyToast.className =
+          "hidden text-[11px] text-center font-semibold text-[#2E7D5B] bg-[#E2ECE9] px-3 py-1.5 rounded-lg";
+        copyToast.textContent = s.copyToast;
 
-      const restartLink = document.createElement("button");
-      restartLink.type = "button";
-      restartLink.textContent = "Fazer outra solicitação";
-      restartLink.className =
-        "w-full text-center text-xs text-[#6B5E60] hover:text-[#4A3E40] py-1 transition-colors";
-      restartLink.addEventListener("click", startFlow);
+        const lineBtn = document.createElement("a");
+        lineBtn.href = contactHref;
+        lineBtn.target = "_blank";
+        lineBtn.rel = "noopener noreferrer";
+        lineBtn.className =
+          "w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#06C755] hover:bg-[#05B04B] text-white text-sm font-semibold shadow-sm transition-colors";
+        lineBtn.innerHTML = `
+          <span>${escapeHtml(s.lineSendBtn)}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        `;
+        lineBtn.addEventListener("click", async () => {
+          const copied = await copyToClipboard(summaryMsg);
+          if (copied) {
+            copyToast.classList.remove("hidden");
+          }
+        });
 
-      optionsEl.appendChild(waBtn);
-      optionsEl.appendChild(restartLink);
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.textContent = s.copyAgainBtn;
+        copyBtn.className =
+          "w-full py-2 px-3 rounded-xl border border-[#E6DAD1] bg-white hover:bg-[#F4ECE6] text-xs font-semibold text-[#4A3E40] transition-colors";
+        copyBtn.addEventListener("click", async () => {
+          const copied = await copyToClipboard(summaryMsg);
+          if (copied) {
+            copyToast.classList.remove("hidden");
+          }
+        });
+
+        const restartLink = document.createElement("button");
+        restartLink.type = "button";
+        restartLink.textContent = s.restartBtn;
+        restartLink.className =
+          "w-full text-center text-xs text-[#6B5E60] hover:text-[#4A3E40] py-1 transition-colors";
+        restartLink.addEventListener("click", startFlow);
+
+        optionsEl.appendChild(copyToast);
+        optionsEl.appendChild(lineBtn);
+        optionsEl.appendChild(copyBtn);
+        optionsEl.appendChild(restartLink);
+      } else {
+        const waBtn = document.createElement("a");
+        waBtn.href = contactHref;
+        waBtn.target = "_blank";
+        waBtn.rel = "noopener noreferrer";
+        waBtn.className =
+          "w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2E7D5B] hover:bg-[#25664A] text-white text-sm font-semibold shadow-sm transition-colors";
+        waBtn.innerHTML = `
+          <span>${escapeHtml(s.waSendBtn)}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        `;
+
+        const restartLink = document.createElement("button");
+        restartLink.type = "button";
+        restartLink.textContent = s.restartBtn;
+        restartLink.className =
+          "w-full text-center text-xs text-[#6B5E60] hover:text-[#4A3E40] py-1 transition-colors";
+        restartLink.addEventListener("click", startFlow);
+
+        optionsEl.appendChild(waBtn);
+        optionsEl.appendChild(restartLink);
+      }
+
       scrollToBottom();
     }
 
@@ -346,6 +563,10 @@ const whatsappNumber = "817084150288";
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function formatMsg(template, name) {
+      return String(template || "").replace("{name}", escapeHtml(name));
     }
 
     function startFlow() {
@@ -364,10 +585,10 @@ const whatsappNumber = "817084150288";
       setProgress(1);
       setInputMode(false);
 
-      addBubble("Olá! Bem-vindo(a) à <strong>Mania da Arte</strong> ✨");
+      addBubble(s.welcome);
       showTyping(() => {
-        addBubble("Para prepararmos um orçamento sob medida para você, qual é o seu <strong>nome</strong>?");
-        setInputMode(true, "Seu nome...");
+        addBubble(s.askName);
+        setInputMode(true, s.namePlaceholder);
       });
     }
 
@@ -398,9 +619,7 @@ const whatsappNumber = "817084150288";
         step = 2;
         setProgress(2);
         showTyping(() => {
-          addBubble(
-            `Prazer, <strong>${escapeHtml(state.nome)}</strong>! Qual projeto você gostaria de personalizar com a gente hoje?`
-          );
+          addBubble(formatMsg(s.askCategory, state.nome));
           showCategoryOptions();
         });
       } else if (step === 3) {
@@ -408,38 +627,30 @@ const whatsappNumber = "817084150288";
         step = 4;
         setProgress(4);
         showTyping(() => {
-          addBubble(
-            "Como você imagina o visual desse projeto? Pode me contar o <strong>tema, paleta de cores, nome ou frase</strong> que deseja incluir. <em>(Fotos de referência ou logotipo você poderá enviar direto no WhatsApp logo em seguida!)</em>"
-          );
-          setInputMode(true, "Ex.: Jardim encantado, tons pastel, Clara 1 ano...");
+          addBubble(s.askDetails);
+          setInputMode(true, s.detailsPlaceholder);
         });
       } else if (step === 4) {
         state.detalhes = text;
         step = 5;
         setProgress(5);
         showTyping(() => {
-          addBubble(
-            "Para qual <strong>data</strong> você precisa estar com o pedido em mãos? Assim já verificamos a disponibilidade na nossa agenda de produção."
-          );
-          setInputMode(true, "Ex.: 15/12 ou daqui a 3 semanas...");
+          addBubble(s.askDeadline);
+          setInputMode(true, s.deadlinePlaceholder);
         });
       } else if (step === 5) {
         state.prazo = text;
         step = 6;
         setProgress(6);
         showTyping(() => {
-          addBubble(
-            "Para já incluirmos o valor e o prazo de envio no Japão, qual o seu <strong>código postal (〒) e província/cidade</strong>? Caso prefira retirada local, é só avisar."
-          );
-          setInputMode(true, "Ex.: 〒 431-0431 - Kosai-shi, Shizuoka");
+          addBubble(s.askPostal);
+          setInputMode(true, s.postalPlaceholder);
         });
       } else if (step === 6) {
         state.cep_japao = text;
         step = 7;
         showTyping(() => {
-          addBubble(
-            `Tudo anotado, <strong>${escapeHtml(state.nome)}</strong>! ✨ Clique abaixo para enviar o resumo do seu projeto direto no nosso WhatsApp e receber sua proposta personalizada.`
-          );
+          addBubble(formatMsg(s.doneMessage, state.nome));
           showFinalSummary();
         });
       }

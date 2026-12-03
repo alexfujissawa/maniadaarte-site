@@ -1,39 +1,67 @@
 ---
-const whatsappNumber = "817084150288";
-const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-const instagramUrl = "https://instagram.com/mania.daarte";
-const squareClubUrl = "https://square.link/u/r7G7mVJC";
+import { SITE_CONFIG, buildContactUrl, type Locale } from "../config/site";
+
+interface Props {
+  locale?: Locale;
+  alternateUrl?: string;
+}
+
+const {
+  locale = "pt",
+  alternateUrl = locale === "ja" ? "/" : "/jp",
+} = Astro.props;
+
+const isJa = locale === "ja";
 const currentYear = new Date().getFullYear();
+
+const homeHref = isJa ? "/jp" : "/";
+const catalogHref = isJa ? "/jp#catalogo" : "/#catalogo";
+const blogHref = isJa ? "/jp/blog" : "/blog";
+const clubHref = isJa ? "/jp#clube" : "/#clube";
+const howItWorksHref = isJa ? "/jp#como-funciona" : "/#como-funciona";
+const portalHref = isJa ? "/jp/clube/portal" : "/clube/portal";
+
+const instagramUrl = SITE_CONFIG[locale].instagramUrl;
+const instagramHandle = SITE_CONFIG[locale].instagramHandle;
+const squareClubUrl = SITE_CONFIG[locale].squareClubUrl;
+
+const contactUrl = isJa
+  ? buildContactUrl(
+      "ja",
+      "こんにちは！maniadaarte.digital のサイトを見てお問い合わせいたしました。"
+    )
+  : buildContactUrl(
+      "pt",
+      "Olá! Vim pelo site maniadaarte.digital e gostaria de um atendimento."
+    );
 ---
 
 <footer class="bg-paper-warm border-t border-brand-brown/15 text-brand-brown pt-16 pb-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-brand-brown/10">
-      
+
       <!-- Marca & Propósito -->
       <div class="md:col-span-5 space-y-4">
-        <a href="/" class="flex items-center gap-3 group">
-          <img 
-            src="/images/logo-mania.png" 
-            alt="Mania da Arte Logo" 
-            class="h-10 w-10 rounded-xl object-cover shadow-sm border border-brand-brown/10 group-hover:scale-105 transition-all duration-300" 
+        <a href={homeHref} class="inline-flex items-center group">
+          <img
+            src="/images/logo-mania-novo.png"
+            alt="Mania da Arte — マニアダアルテ"
+            class="h-16 sm:h-20 w-auto object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
           />
-          <div class="flex flex-col">
-            <span class="font-serif text-2xl font-bold tracking-tight text-brand-brown group-hover:text-brand-terracotta transition-colors">
-              Mania da Arte
-            </span>
-            <span class="text-[10px] tracking-[0.25em] uppercase text-brand-softBrown font-medium">
-              Papelaria Personalizada & Afetiva
-            </span>
-          </div>
         </a>
         <p class="text-xs sm:text-sm text-brand-softBrown leading-relaxed max-w-sm">
-          Ateliê de papelaria artesanal no Japão dedicado a transformar momentos, celebrações e marcas em memórias palpáveis com beleza e carinho.
+          {isJa
+            ? "大切な記念日やお祝い、お店のブランドづくりに寄り添う日本国内のハンドメイド紙小物アトリエです。ぬくもりのある紙と丁寧な手仕事で、思い出に残る一点をお届けします。"
+            : "Ateliê de papelaria artesanal no Japão dedicado a transformar momentos, celebrações e marcas em memórias palpáveis com beleza e carinho."}
         </p>
-        <div class="pt-2">
+        <div class="pt-2 flex flex-wrap gap-2">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper border border-brand-brown/10 text-xs text-brand-brown">
             <span>🇯🇵</span>
-            <span>Atendimento em Português para todo o Japão</span>
+            <span>
+              {isJa
+                ? "日本語対応・日本全国へ発送"
+                : "Atendimento em Português para todo o Japão"}
+            </span>
           </span>
         </div>
       </div>
@@ -41,38 +69,43 @@ const currentYear = new Date().getFullYear();
       <!-- Links Rápidos -->
       <div class="md:col-span-3 space-y-3">
         <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-brand-brown">
-          Navegação
+          {isJa ? "メニュー" : "Navegação"}
         </h4>
         <ul class="space-y-2 text-xs sm:text-sm text-brand-softBrown">
           <li>
-            <a href="/#catalogo" class="hover:text-brand-terracotta transition-colors">
-              Catálogo de Produtos
+            <a href={catalogHref} class="hover:text-brand-terracotta transition-colors">
+              {isJa ? "商品カタログ" : "Catálogo de Produtos"}
             </a>
           </li>
           <li>
-            <a href="/blog" class="hover:text-brand-terracotta transition-colors">
-              Blog & Dicas Criativas
+            <a href={blogHref} class="hover:text-brand-terracotta transition-colors">
+              {isJa ? "ブログ＆活用アイデア" : "Blog & Dicas Criativas"}
             </a>
           </li>
           <li>
-            <a href="/#clube" class="hover:text-brand-terracotta transition-colors flex items-center gap-1.5">
-              <span>Clube Mania da Arte</span>
+            <a href={clubHref} class="hover:text-brand-terracotta transition-colors flex items-center gap-1.5">
+              <span>{isJa ? "Mania da Arte クラブ会員" : "Clube Mania da Arte"}</span>
               <span class="text-[10px] bg-pastel-rose text-brand-brown px-1.5 py-0.5 rounded font-bold">15% OFF</span>
             </a>
           </li>
           <li>
-            <a href="/#como-funciona" class="hover:text-brand-terracotta transition-colors">
-              Como Funciona o Pedido
+            <a href={howItWorksHref} class="hover:text-brand-terracotta transition-colors">
+              {isJa ? "ご注文の流れ" : "Como Funciona o Pedido"}
             </a>
           </li>
           <li>
-            <a href="/clube/portal" class="hover:text-brand-terracotta transition-colors font-medium text-brand-terracotta">
-              Portal do Membro VIP (15% OFF)
+            <a href={portalHref} class="hover:text-brand-terracotta transition-colors font-medium text-brand-terracotta">
+              {isJa ? "会員VIPページ（15% OFF）" : "Portal do Membro VIP (15% OFF)"}
             </a>
           </li>
           <li>
             <a href={squareClubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-brand-terracotta transition-colors">
-              Assinatura do Clube (¥500/mês)
+              {isJa ? "クラブ月額プラン（¥500/月）" : "Assinatura do Clube (¥500/mês)"}
+            </a>
+          </li>
+          <li>
+            <a href={alternateUrl} class="hover:text-brand-terracotta transition-colors inline-flex items-center gap-1.5 pt-1 font-medium text-brand-brown">
+              <span>{isJa ? "🇧🇷 Português" : "🇯🇵 日本語版を見る"}</span>
             </a>
           </li>
         </ul>
@@ -81,19 +114,19 @@ const currentYear = new Date().getFullYear();
       <!-- Atendimento & Redes -->
       <div class="md:col-span-4 space-y-3">
         <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-brand-brown">
-          Atendimento Oficial
+          {isJa ? "公式窓口・SNS" : "Atendimento Oficial"}
         </h4>
         <div class="space-y-2.5 text-xs sm:text-sm text-brand-softBrown">
           <div>
-            <p class="font-medium text-brand-brown">WhatsApp Japão:</p>
+            <p class="font-medium text-brand-brown">{isJa ? `LINE（ID: ${SITE_CONFIG.ja.lineId}）：` : "WhatsApp Japão:"}</p>
             <a
-              href={`${whatsappUrl}?text=${encodeURIComponent("Olá! Vim pelo site maniadaarte.digital e gostaria de um atendimento.")}`}
+              href={contactUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="hover:text-brand-terracotta transition-colors inline-flex items-center gap-1.5 mt-0.5"
             >
-              <span>+81 70-8415-0288</span>
-              <span class="text-green-600 font-bold">• Online</span>
+              <span>{isJa ? "LINEで友だち追加・ご相談" : SITE_CONFIG.pt.whatsappDisplay}</span>
+              <span class="text-green-600 font-bold">{isJa ? "• 受付中" : "• Online"}</span>
             </a>
           </div>
 
@@ -105,14 +138,17 @@ const currentYear = new Date().getFullYear();
               rel="noopener noreferrer"
               class="hover:text-brand-terracotta transition-colors inline-block mt-0.5"
             >
-              @mania.daarte
+              {instagramHandle}
             </a>
           </div>
 
           <div>
-            <p class="font-medium text-brand-brown">Site Oficial:</p>
-            <a href="https://maniadaarte.digital" class="hover:text-brand-terracotta transition-colors inline-block mt-0.5">
-              https://maniadaarte.digital
+            <p class="font-medium text-brand-brown">{isJa ? "公式サイト：" : "Site Oficial:"}</p>
+            <a
+              href={isJa ? `${SITE_CONFIG.siteUrl}/jp` : SITE_CONFIG.siteUrl}
+              class="hover:text-brand-terracotta transition-colors inline-block mt-0.5"
+            >
+              {isJa ? `${SITE_CONFIG.siteUrl}/jp` : SITE_CONFIG.siteUrl}
             </a>
           </div>
         </div>
@@ -122,9 +158,17 @@ const currentYear = new Date().getFullYear();
 
     <!-- Rodapé Inferior -->
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-softBrown/80 gap-4 text-center sm:text-left">
-      <p>© {currentYear} Mania da Arte. Todos os direitos reservados.</p>
+      <p>
+        {isJa
+          ? `© ${currentYear} Mania da Arte. All rights reserved.`
+          : `© ${currentYear} Mania da Arte. Todos os direitos reservados.`}
+      </p>
       <p class="flex items-center gap-1 justify-center">
-        <span>Criado com carinho e papel especial</span>
+        <span>
+          {isJa
+            ? "特別な紙と手仕事で、ひとつずつ丁寧にお作りしています"
+            : "Criado com carinho e papel especial"}
+        </span>
         <span class="text-brand-rose">♥</span>
       </p>
     </div>

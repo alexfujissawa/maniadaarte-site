@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import ClubBanner from "../../components/ClubBanner.astro";
+import ProductGrid from "../../components/ProductGrid.astro";
+import HowItWorks from "../../components/HowItWorks.astro";
+import Footer from "../../components/Footer.astro";
+import { SITE_CONFIG } from "../../config/site";
+---
+
+<Layout
+  locale="ja"
+  title="Mania da Arte | 日本で作るオーダーメイド紙小物・オリジナル文具"
+  description="立体ケーキトッパー、オリジナル手帳・ノート、パーティーギフト箱、名刺・ショップカードを日本全国へお届け。月額¥500のクラブ会員で全商品15% OFF。"
+  canonicalPath="/jp"
+  alternatePtPath="/"
+  alternateJaPath="/jp"
+>
+  <Header locale="ja" alternateUrl="/" />
+
+  <main class="flex-grow">
+    <!-- メインバナー：Mania da Arte クラブ会員案内 -->
+    <ClubBanner locale="ja" squareCheckoutUrl={SITE_CONFIG.ja.squareClubUrl} />
+
+    <!-- カタログ＆制作実績ギャラリー -->
+    <ProductGrid locale="ja" />
+
+    <!-- ご注文の流れ -->
+    <HowItWorks locale="ja" />
+  </main>
+
+  <Footer locale="ja" alternateUrl="/" />
+</Layout>
