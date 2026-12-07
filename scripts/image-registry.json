@@ -129,9 +129,7 @@
         "corporativo"
       ],
       "postSlug": "cha-revelacao-e-cha-de-bebe-no-japao-detalhes-encantadores-para-celebrar-a-familia"
-    }
-  ],
-  "pool": [
+    },
     {
       "file": "/images/blog/papelaria-japonesa-prateleira-envelopes-hiroshima.jpg",
       "source": "wikimedia",
@@ -145,8 +143,11 @@
       "categories": [
         "presentes-afetivos",
         "corporativo"
-      ]
-    },
+      ],
+      "postSlug": "batizado-e-primeira-comunhao-no-japao-lembrancinhas-que-eternizam-a-fe"
+    }
+  ],
+  "pool": [
     {
       "file": "/images/blog/papelaria-itoya-fachada-toquio.jpg",
       "source": "wikimedia",
