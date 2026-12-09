@@ -1,7 +1,7 @@
 ---
 titulo: "Chá Revelação e Chá de Bebê no Japão: Detalhes Encantadores para Celebrar a Família"
 descricao: "Como preparar uma mesa de chá revelação intimista e inesquecível no Japão com caixinhas interativas e topos de bolo personalizados."
-data: 2026-12-02
+data: 2026-12-03
 categoria: "lembrancinhas"
 imagem: "/images/blog/embrulho-presente-papelaria-itoya-fita.jpg"
 imagemCredito: "Foto: Keiichi Yasu / Wikimedia Commons (CC BY-SA 2.0)"

@@ -1,7 +1,7 @@
 ---
 titulo: "Dicas de Decoração: Como Montar uma Mesa de Aniversário Linda em Casa no Japão"
 descricao: "Truques práticos para harmonizar painéis de papel, caixas pirâmide e suporte de doces no espaço do seu apartamento japonês."
-data: 2026-11-29
+data: 2026-11-30
 categoria: "dicas-de-decoracao"
 imagem: "/images/blog/mesa-decorada-festa-flores-pasteis.jpg"
 imagemCredito: "Foto: Ana Paula Lima / StockSnap (CC0)"

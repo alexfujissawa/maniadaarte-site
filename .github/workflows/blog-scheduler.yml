@@ -1,39 +1,73 @@
-name: Publicador Automático do Blog (Seg e Qui - 06h Japão)
+name: Publicador Automático do Blog (Seg e Qui - 07h Japão)
 
 on:
   schedule:
-    # 06:15 da manhã no Japão (JST / UTC+9) nas Segundas e Quintas-feiras
-    # Equivale a 21:15 UTC nos Domingos e Quartas-feiras (minuto 15 evita descarte/atraso por pico de servidores no GitHub)
-    - cron: '15 21 * * 0,3'
-  workflow_dispatch: # Permite testar clicando em "Run workflow" no GitHub
+    # 07:00 da manhã no Japão (JST / UTC+9) somente nas Segundas e Quintas-feiras
+    # Equivale a 22:00 UTC nos Domingos (0) e Quartas-feiras (3)
+    - cron: '0 22 * * 0,3'
+    # Redundância às 07:17 JST (minuto fora de pico) caso o GitHub descarte o cron das :00;
+    # a trava por data JST no blog-agent.js impede qualquer publicação duplicada no mesmo dia.
+    - cron: '17 22 * * 0,3'
+  workflow_dispatch: # Permite testar manualmente clicando em "Run workflow" no GitHub
 
 permissions:
   contents: write
+
+concurrency:
+  group: blog-scheduler
+  cancel-in-progress: false
 
 jobs:
   publicar-artigo:
     runs-on: ubuntu-latest
     steps:
+      - name: 🗓️ Validar dia da semana no Japão (somente Seg e Qui)
+        id: check-day
+        if: github.event_name == 'schedule'
+        run: |
+          DIA_JST=$(TZ=Asia/Tokyo date +%u)
+          DATA_JST=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')
+          echo "Horário atual no Japão: $DATA_JST (dia ISO: $DIA_JST)"
+          if [ "$DIA_JST" != "1" ] && [ "$DIA_JST" != "4" ]; then
+            echo "Fora de Segunda (1) ou Quinta (4) no Japão — pulando publicação."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 📥 Clonar repositório
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: ⚙️ Configurar ambiente Node.js
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: 'npm'
 
       - name: 📦 Instalar dependências
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
         run: npm ci
 
       - name: 🤖 Executar Agente de Conteúdo Mania da Arte
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/blog-agent.js --auto
 
       - name: 🔍 Auditar e Auto-Corrigir Artigos (Anti-Clichês & Protocolo)
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
         run: node scripts/audit-posts.js
 
+      - name: 🏗️ Validar build do site Astro
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
+        run: npm run build
+
       - name: 🚀 Commit e Push do Novo Artigo para a Vercel
+        if: github.event_name != 'schedule' || steps.check-day.outputs.should_run == 'true'
         run: |
           git config --global user.name "Equipe Mania da Arte"
           git config --global user.email "bot@maniadaarte.digital"
@@ -41,6 +75,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Nenhum novo post pendente."
           else
-            git commit -m "chore(blog): publicação agendada automática (Seg/Qui)"
+            git commit -m "chore(blog): publicação agendada automática (Seg/Qui 07h JST)"
+            git pull --rebase origin main
             git push origin main
           fi

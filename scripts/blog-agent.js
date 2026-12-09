@@ -755,6 +755,26 @@ async function obterFotoRealUnica(tema, slug, { dryRun = false, forceOnline = fa
   );
 }
 
+function obterDataJapao() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function jaPublicadoHoje(dataHoje) {
+  if (!fs.existsSync(BLOG_DIR)) return false;
+  const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'));
+  const dateRe = new RegExp(`^data:\\s*["']?${dataHoje}["']?\\s*$`, 'm');
+  for (const file of files) {
+    const content = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8');
+    if (dateRe.test(content)) return file;
+  }
+  return false;
+}
+
 function escolherTema(args, postsExistentes) {
   const temaArgIndex = args.indexOf('--tema');
   if (temaArgIndex !== -1 && args[temaArgIndex + 1]) {
@@ -789,7 +809,7 @@ function escolherTema(args, postsExistentes) {
     ? dinamicosDisponiveis[0]
     : {
         ...fallbackTemasDinamicos[postsExistentes.length % fallbackTemasDinamicos.length],
-        titulo: `${fallbackTemasDinamicos[postsExistentes.length % fallbackTemasDinamicos.length].titulo} (${new Date().toISOString().slice(0, 7)})`
+        titulo: `${fallbackTemasDinamicos[postsExistentes.length % fallbackTemasDinamicos.length].titulo} (${obterDataJapao().slice(0, 7)})`
       };
 
   return {
@@ -808,7 +828,7 @@ function escolherTema(args, postsExistentes) {
 }
 
 function gerarPost(temaEscolhido, slug, foto, isDraft = false, dryRun = false) {
-  const dataHoje = new Date().toISOString().split('T')[0];
+  const dataHoje = obterDataJapao();
 
   if (!fs.existsSync(BLOG_DIR)) {
     fs.mkdirSync(BLOG_DIR, { recursive: true });
@@ -876,10 +896,22 @@ Fale conosco diretamente pelo WhatsApp no Japão: **[+81 70-2297-3498](https://w
 
 async function main() {
   const args = process.argv.slice(2);
+  const isAuto = args.includes('--auto');
+  const isForce = args.includes('--force');
+  const hasCustomTema = args.includes('--tema');
   const isDraft = args.includes('--draft');
   const isGit = args.includes('--git');
   const dryRun = args.includes('--dry-run');
   const forceOnline = args.includes('--online');
+
+  const dataHojeJst = obterDataJapao();
+  if (isAuto && !isForce && !hasCustomTema && !dryRun) {
+    const postDeHoje = jaPublicadoHoje(dataHojeJst);
+    if (postDeHoje) {
+      console.log(`ℹ️ [AGENTE DE CONTEÚDO]: Já existe artigo publicado hoje (${dataHojeJst} JST): ${postDeHoje}. Pulando execução duplicada.`);
+      return;
+    }
+  }
 
   const postsExistentes = fs.existsSync(BLOG_DIR)
     ? fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md')).map((f) => f.replace('.md', ''))
