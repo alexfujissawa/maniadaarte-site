@@ -162,9 +162,7 @@
         "presentes-afetivos"
       ],
       "postSlug": "agendas-de-turnos-no-japao-como-organizar-folgas-turnos-noturnos-e-familia"
-    }
-  ],
-  "pool": [
+    },
     {
       "file": "/images/blog/papelaria-itoya-fachada-toquio.jpg",
       "source": "wikimedia",
@@ -178,8 +176,11 @@
       "categories": [
         "corporativo",
         "presentes-afetivos"
-      ]
-    },
+      ],
+      "postSlug": "papelarias-tradicionais-no-japao-o-encanto-do-papel-artesanal-e-da-escrita-a-mao"
+    }
+  ],
+  "pool": [
     {
       "file": "/images/blog/caixas-presente-laco-cetim-vinho.jpg",
       "source": "wikimedia",
