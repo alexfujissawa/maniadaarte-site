@@ -211,9 +211,7 @@
         "lembrancinhas"
       ],
       "postSlug": "papelaria-afetiva-para-confeiteiras-no-japao-tags-caixas-e-adesivos-que-encantam"
-    }
-  ],
-  "pool": [
+    },
     {
       "file": "/images/blog/caixas-presente-laco-cetim-vinho.jpg",
       "source": "wikimedia",
@@ -227,8 +225,11 @@
       "categories": [
         "lembrancinhas",
         "presentes-afetivos"
-      ]
-    },
+      ],
+      "postSlug": "album-de-memorias-e-scrapbook-no-japao-guardando-a-historia-da-familia-no-papel"
+    }
+  ],
+  "pool": [
     {
       "file": "/images/blog/caixas-presente-fitas-azul-prata.jpg",
       "source": "wikimedia",
