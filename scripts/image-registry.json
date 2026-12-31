@@ -227,9 +227,7 @@
         "presentes-afetivos"
       ],
       "postSlug": "album-de-memorias-e-scrapbook-no-japao-guardando-a-historia-da-familia-no-papel"
-    }
-  ],
-  "pool": [
+    },
     {
       "file": "/images/blog/caixas-presente-fitas-azul-prata.jpg",
       "source": "wikimedia",
@@ -243,8 +241,11 @@
       "categories": [
         "lembrancinhas",
         "presentes-afetivos"
-      ]
-    },
+      ],
+      "postSlug": "embrulhos-artesanais-e-cartoes-de-agradecimento-orei-para-presentear-no-japao"
+    }
+  ],
+  "pool": [
     {
       "file": "/images/blog/papel-washi-artesanal-japones.jpg",
       "source": "wikimedia",
